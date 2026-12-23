@@ -437,11 +437,6 @@ dialog h2{font-size:40px;margin-bottom:14px}
   <form id="kform" method="dialog">
     <h2 id="kdlg-h">New kit</h2>
     <div class="fields">
-      <div class="full" id="k-photobox" hidden>
-        <span class="lab">Photo of the shirt</span>
-        <div class="photo" id="k-photo"></div>
-      </div>
-      <label class="full">Football Kit Archive link <span style="color:var(--mut);font-weight:400">(optional)</span><input id="k-link" type="url" inputmode="url" autocomplete="off" placeholder="Paste the kit's page link to fill in the team, season and type"></label>
       <label class="full">Team<input id="k-club" required autocomplete="off" list="kclubs" placeholder="Start typing, e.g. Valencia CF"></label>
       <label>Season<input id="k-season" autocomplete="off" placeholder="e.g. 2024/25"></label>
       <label>Type<select id="k-type"><option value="">Choose</option></select></label>
@@ -947,7 +942,7 @@ $('mform').addEventListener('submit',e=>{
 });
 
 /* ---------- kit form ---------- */
-const KF=['club','season','type','player','num','how','note','link'];
+const KF=['club','season','type','player','num','how','note'];
 let kediting=null,kphoto=null,ktouched=false,KDB=[];
 fetch('kits.json').then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d))KDB=d;renderKits()}).catch(()=>{});
 let fpx=null,fsrc=null,wikiTok=0;
@@ -1111,11 +1106,7 @@ function autoDesign(force){
   if(wiki)wikiDesign(club,season,type||'Home',base);
   else setAuto(season?`${base} Wikipedia only has home, away and third kits.`:`${p?`${own} usual home colours.`:base} Add the season to draw the exact kit.`);
 }
-function renderPhoto(){
-  const src=kphoto?(kphoto.url||'/api/photo/'+kphoto.id):'';
-  $('k-photobox').hidden=false;
-  $('k-photo').innerHTML=kphoto?`<img alt="Kit photo" src="${esc(src)}"><button type="button" id="k-rmphoto">Remove photo</button>`:`<input type="file" id="k-file" accept="image/jpeg,image/png,image/webp" aria-label="Add a photo"><p>Optional. The pixel shirt stays as a small badge on the photo.</p>`;
-}
+function renderPhoto(){}
 async function shrink(file){
   const bmp=await createImageBitmap(file);
   const sc=Math.min(1,1200/Math.max(bmp.width,bmp.height));
@@ -1146,12 +1137,6 @@ $('k-club').addEventListener('input',e=>{if(PR.has(N(e.target.value))||KDB.some(
 for(const id of['k-club','k-season','k-type'])$(id).addEventListener('change',()=>{ktouched=false;autoDesign()});
 for(const id of['k-p','k-q','k-t','k-pat'])$(id).addEventListener('input',()=>{ktouched=true;kprev()});
 $('k-num').addEventListener('input',kprev);
-$('k-photo').addEventListener('change',async e=>{
-  if(e.target.id!=='k-file'||!e.target.files[0])return;
-  try{const blob=await shrink(e.target.files[0]);kphoto={blob,url:URL.createObjectURL(blob)};renderPhoto()}
-  catch(err){toast("Couldn't read that photo. Try a JPG or PNG.");e.target.value=''}
-});
-$('k-photo').addEventListener('click',e=>{if(e.target.id==='k-rmphoto'){kphoto=null;renderPhoto()}});
 const FKA=/^https:\/\/(www\.)?footballkitarchive\.com\//i;
 function parseFKA(u){
   if(!FKA.test(u||''))return null;
@@ -1166,13 +1151,6 @@ function parseFKA(u){
   const type=t.startsWith('home')?'Home':t.startsWith('away')?'Away':t.startsWith('third')?'Third':/^(gk|goalkeeper)/.test(t)?'Goalkeeper':/training|pre-match/.test(t)?'Training':'Special';
   return {team,season,type};
 }
-$('k-link').addEventListener('input',e=>{
-  const v=e.target.value.trim();if(!v)return;
-  const r=parseFKA(v);
-  if(!r){setAuto(FKA.test(v)?"That link isn't a kit page. Open the kit itself and copy its link.":'Paste a link from footballkitarchive.com.');return}
-  $('k-club').value=r.team;$('k-season').value=r.season;$('k-type').value=r.type;
-  ktouched=false;autoDesign();
-});
 $('kadd').addEventListener('click',()=>openKit());
 $('kadd2').addEventListener('click',()=>openKit());
 $('kcancel').addEventListener('click',()=>$('kdlg').close());
