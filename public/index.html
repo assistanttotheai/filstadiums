@@ -64,7 +64,7 @@ nav small{font:500 12px/1 Rubik,sans-serif;background:var(--card2);border:2px so
         <rect x="3" y="1" width="4" height="8" fill="#fff"/><rect x="2" y="2" width="6" height="6" fill="#fff"/><rect x="1" y="3" width="8" height="4" fill="#fff"/>
         <rect x="4" y="4" width="2" height="2" fill="#1d1a15"/><rect x="2" y="2" width="1" height="1" fill="#1d1a15"/><rect x="7" y="2" width="1" height="1" fill="#1d1a15"/><rect x="2" y="7" width="1" height="1" fill="#1d1a15"/><rect x="7" y="7" width="1" height="1" fill="#1d1a15"/><rect x="4" y="1" width="2" height="1" fill="#1d1a15"/>
       </svg>
-      <div><h1>Tour de Fil</h1><p>Fil's stadiums, matches and kits</p></div>
+      <div><h1>Tour de Fil</h1><p>Your stadiums, matches and kits</p></div>
     </div>
     <nav aria-label="Sections">
       <a href="#grounds" id="nav-grounds">Stadiums</a>
@@ -225,7 +225,7 @@ svg .on{fill:var(--acc)}svg .off{fill:var(--card2)}
 <main class="log wrap">
   <section id="grounds" aria-labelledby="g-h">
     <div class="panel head">
-      <div><h2 id="g-h">Grounds visited</h2><p>Every stadium Fil has stood in, one ticket each.</p></div>
+      <div><h2 id="g-h">Grounds visited</h2><p>Every stadium you've stood in, one ticket each.</p></div>
       <div class="hacts">
         <div class="seg" role="group" aria-label="View"><button type="button" id="v-map" aria-pressed="true">Map</button><button type="button" id="v-list" aria-pressed="false">List</button></div>
         <button class="btn" id="add" type="button">+ Add a ground</button>
@@ -257,7 +257,7 @@ svg .on{fill:var(--acc)}svg .off{fill:var(--card2)}
     <div class="panel empty" id="empty" hidden>
       <svg viewBox="0 0 40 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="4" width="36" height="2" fill="var(--card2)"/><rect x="2" y="6" width="36" height="8" fill="#c9473a"/><rect x="0" y="14" width="40" height="10" fill="#68a955"/><rect x="0" y="16" width="40" height="2" fill="#5e9f4b"/><rect x="0" y="20" width="40" height="2" fill="#5e9f4b"/><rect x="19" y="14" width="1" height="10" fill="#f1f2e8"/><rect x="25" y="19" width="2" height="2" fill="#fff"/></svg>
       <h3 id="e-h">No grounds yet</h3>
-      <p id="e-p">Add the first stadium Fil has been to and it gets its own ticket here.</p>
+      <p id="e-p">Add the first stadium you've been to and it gets its own ticket here.</p>
       <button class="btn" id="add2" type="button">+ Add the first ground</button>
       <div class="cue"><p class="cue-t" data-what="ground"></p><button class="btn" type="button" data-unlock="1"><svg aria-hidden="true"><use href="#lock"/></svg>Edit</button></div>
     </div>
@@ -265,7 +265,7 @@ svg .on{fill:var(--acc)}svg .off{fill:var(--card2)}
 
   <section id="matches" aria-labelledby="m-h" hidden>
     <div class="panel head">
-      <div><h2 id="m-h">Matches watched</h2><p>Every game Fil has seen live, and the moment he'll remember.</p></div>
+      <div><h2 id="m-h">Matches watched</h2><p>Every game you've seen live, and the moment you'll remember.</p></div>
       <button class="btn" id="madd" type="button">+ Log a match</button>
     </div>
     <div class="tools" id="mtools">
@@ -276,7 +276,7 @@ svg .on{fill:var(--acc)}svg .off{fill:var(--card2)}
     <div class="panel empty" id="mempty" hidden>
       <svg viewBox="0 0 40 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="40" height="24" fill="#68a955"/><rect x="0" y="4" width="40" height="4" fill="#5e9f4b"/><rect x="0" y="12" width="40" height="4" fill="#5e9f4b"/><rect x="0" y="20" width="40" height="4" fill="#5e9f4b"/><rect x="2" y="2" width="36" height="20" fill="none" stroke="#f1f2e8" stroke-width="1"/><rect x="19" y="2" width="1" height="20" fill="#f1f2e8"/><rect x="0" y="9" width="3" height="6" fill="#f1f2e8"/><rect x="37" y="9" width="3" height="6" fill="#f1f2e8"/><rect x="24" y="11" width="2" height="2" fill="#fff"/></svg>
       <h3 id="me-h">No matches yet</h3>
-      <p id="me-p">Log a game Fil has been to: where it was, who he went with and the best moment.</p>
+      <p id="me-p">Log a game you've been to: where it was, who you went with and the best moment.</p>
       <button class="btn" id="madd2" type="button">+ Log the first match</button>
       <div class="cue"><p class="cue-t" data-what="match"></p><button class="btn" type="button" data-unlock="1"><svg aria-hidden="true"><use href="#lock"/></svg>Edit</button></div>
     </div>
@@ -284,7 +284,7 @@ svg .on{fill:var(--acc)}svg .off{fill:var(--card2)}
 
   <section id="kits" aria-labelledby="k-h" hidden>
     <div class="panel head">
-      <div><h2 id="k-h">Kit collection</h2><p>Every shirt in Fil's wardrobe, hung up in its own colours.</p></div>
+      <div><h2 id="k-h">Kit collection</h2><p>Every shirt in your wardrobe, hung up in its own colours.</p></div>
       <button class="btn" id="kadd" type="button">+ Add a kit</button>
     </div>
     <div class="tools" id="ktools">
@@ -422,7 +422,7 @@ dialog h2{font-size:40px;margin-bottom:14px}
       <label>Score<input id="m-score" autocomplete="off" placeholder="e.g. 2-1"></label>
       <label>Home team<input id="m-home" autocomplete="off" list="teams"></label>
       <label>Away team<input id="m-away" autocomplete="off" list="teams"></label>
-      <label class="full">Who he went with<input id="m-with" autocomplete="off" placeholder="e.g. Rich, Waleed"></label>
+      <label class="full">Who you went with<input id="m-with" autocomplete="off" placeholder="e.g. Rich, Waleed"></label>
       <label class="full">Best moment<textarea id="m-moment" placeholder="The goal, the chant, the comeback…"></textarea></label>
     </div>
     <datalist id="teams"></datalist>
@@ -458,9 +458,9 @@ dialog h2{font-size:40px;margin-bottom:14px}
           </details>
         </div>
       </div>
-      <label>How he got it<select id="k-how"><option value="">Choose</option><option>Bought</option><option>Gift</option><option>Swap</option><option>Bought at the ground</option><option>Match-worn</option><option>Other</option></select></label>
+      <label>How you got it<select id="k-how"><option value="">Choose</option><option>Bought</option><option>Gift</option><option>Swap</option><option>Bought at the ground</option><option>Match-worn</option><option>Other</option></select></label>
       <label class="check"><input id="k-fav" type="checkbox"> Favourite</label>
-      <label class="full">The story<textarea id="k-note" placeholder="Where he found it, who gave it to him…"></textarea></label>
+      <label class="full">The story<textarea id="k-note" placeholder="Where you found it, who gave it to you…"></textarea></label>
     </div>
     <datalist id="kclubs"></datalist>
     <div class="row">
@@ -638,7 +638,7 @@ function renderSide(){
   const cs=new Set(here.map(x=>N(canon(x.country))).filter(Boolean));
   const nopin=S.g.items.filter(x=>!hasPin(x)&&(contOf(x)===tab||(!contOf(x)&&tab==='eu')));
   let h=`<h3>${esc(CONT[tab])}</h3>`;
-  if(locked)h+=`<p class="sub">Not unlocked yet. The first ground Fil logs here opens up the map.</p><p class="sub">${un.size} of 6 continents unlocked.</p>`;
+  if(locked)h+=`<p class="sub">Not unlocked yet. The first ground you log here opens up the map.</p><p class="sub">${un.size} of 6 continents unlocked.</p>`;
   else{
     h+=`<p class="sub">${here.length?`${here.length} ground${here.length>1?'s':''} in ${cs.size} countr${cs.size===1?'y':'ies'}.`:'No grounds here yet.'} ${here.length?'Tap a pin to see its ticket.':''}</p>`;
     if(!S.g.items.length)h+=`<p class="sub">Add a ground and its pin drops on the map.</p>`;
@@ -669,7 +669,7 @@ function renderList(){
   const none=!S.g.items.length&&mode!=='loading',miss=S.g.items.length&&!r.length;
   $('empty').hidden=!(none||(gview==='list'&&miss));
   $('e-h').textContent=miss?'No grounds match':'No grounds yet';
-  $('e-p').textContent=miss?'Try another search or country.':'Add the first stadium Fil has been to and it gets its own ticket and a pin on the map.';
+  $('e-p').textContent=miss?'Try another search or country.':'Add the first stadium you\'ve been to and it gets its own ticket and a pin on the map.';
   $('add2').hidden=!!miss;
 }
 
@@ -689,7 +689,7 @@ function renderMatches(){
   const none=!S.m.items.length&&mode!=='loading',miss=S.m.items.length&&!r.length;
   $('mempty').hidden=!(none||miss);
   $('me-h').textContent=miss?'No matches match':'No matches yet';
-  $('me-p').textContent=miss?'Try another search.':'Log a game Fil has been to: where it was, who he went with and the best moment.';
+  $('me-p').textContent=miss?'Try another search.':'Log a game you've been to: where it was, who you went with and the best moment.';
   $('madd2').hidden=!!miss;
   const teams=new Set(S.m.items.flatMap(m=>[m.home,m.away]).filter(Boolean).concat(S.g.items.map(g=>g.club).filter(Boolean)));
   $('teams').innerHTML=[...teams].sort().map(t=>`<option value="${esc(t)}"></option>`).join('');
