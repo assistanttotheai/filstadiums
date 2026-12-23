@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tour de Fil</title>
 <meta name="description" content="Fil's football logbook: stadiums visited, matches watched and the kit collection."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1a15%22 d=%22M3 0h4v1h2v2h1v4H9v2H7v1H3V9H1V7H0V3h1V1h2z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M3 1h4v1h1v1h1v4H8v1H7v1H3V8H2V7H1V3h1V2h1z%22/%3E%3Cpath fill=%22%231d1a15%22 d=%22M4 4h2v2H4zM4 1h2v1H4z%22/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2f6b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tour de Fil">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
@@ -70,6 +77,7 @@ nav small{font:500 12px/1 Rubik,sans-serif;background:var(--card2);border:2px so
       <a href="#grounds" id="nav-grounds">Stadiums</a>
       <a href="#matches" id="nav-matches">Matches</a>
       <a href="#kits" id="nav-kits">Kits</a>
+      <button type="button" class="lockb" id="installb" hidden><svg aria-hidden="true" viewBox="0 0 8 10"><g fill="currentColor"><rect x="3" y="0" width="2" height="5"/><rect x="1" y="4" width="6" height="1"/><rect x="2" y="5" width="4" height="1"/><rect x="3" y="6" width="2" height="1"/><rect x="0" y="8" width="8" height="2"/></g></svg>Install app</button>
       <button type="button" class="lockb" id="lockb"><svg aria-hidden="true"><use href="#lock"/></svg><span id="lockt">Edit</span></button>
     </nav>
   </div>
@@ -483,6 +491,15 @@ dialog h2{font-size:40px;margin-bottom:14px}
       <button class="btn ghost" type="button" id="p-cancel">Cancel</button>
       <button class="btn" type="submit" id="p-go">Unlock</button>
     </div>
+  </form>
+</dialog>
+
+<dialog id="idlg" aria-labelledby="i-h">
+  <form method="dialog">
+    <h2 id="i-h">Install Tour de Fil</h2>
+    <p id="i-intro" style="margin:0 0 10px;color:var(--mut)">Put it on your home screen and it opens like an app, full screen.</p>
+    <ol id="i-steps" style="margin:0;padding-left:22px;line-height:1.7"></ol>
+    <div class="row"><button class="btn" type="submit">Got it</button></div>
   </form>
 </dialog>
 
@@ -1177,6 +1194,28 @@ $('kform').addEventListener('submit',async e=>{
   put('k',rec);
   toast((wasEdit?'Kit updated':'Kit hung up')+note);
 });
+
+/* ---------- install as an app ---------- */
+{
+  const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ua=navigator.userAgent;
+  const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const macSafari=!ios&&/^((?!chrome|chromium|android|edg|firefox).)*safari/i.test(ua);
+  let prompt=null;
+  const show=on=>{$('installb').hidden=!on||standalone()};
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;show(true)});
+  addEventListener('appinstalled',()=>{prompt=null;show(false);toast('Installed. Find Tour de Fil on your home screen.')});
+  if(ios||macSafari)show(true);
+  $('installb').addEventListener('click',async()=>{
+    if(prompt){prompt.prompt();const r=await prompt.userChoice.catch(()=>null);if(r?.outcome==='accepted')show(false);prompt=null;return}
+    const steps=ios?['Open this page in Safari.','Tap the Share button (the square with an arrow).','Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.']
+      :macSafari?['In the menu bar, choose <b>File</b>.','Choose <b>Add to Dock</b>, then <b>Add</b>.']
+      :['Open your browser menu.','Choose <b>Install app</b> or <b>Add to Home screen</b>.'];
+    $('i-steps').innerHTML=steps.map(t=>`<li>${t}</li>`).join('');
+    $('idlg').showModal();
+  });
+}
 
 /* ---------- passcode ---------- */
 function openPass(){
