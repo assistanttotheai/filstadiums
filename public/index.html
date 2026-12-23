@@ -689,7 +689,7 @@ function renderMatches(){
   const none=!S.m.items.length&&mode!=='loading',miss=S.m.items.length&&!r.length;
   $('mempty').hidden=!(none||miss);
   $('me-h').textContent=miss?'No matches match':'No matches yet';
-  $('me-p').textContent=miss?'Try another search.':'Log a game you've been to: where it was, who you went with and the best moment.';
+  $('me-p').textContent=miss?'Try another search.':'Log a game you\'ve been to: where it was, who you went with and the best moment.';
   $('madd2').hidden=!!miss;
   const teams=new Set(S.m.items.flatMap(m=>[m.home,m.away]).filter(Boolean).concat(S.g.items.map(g=>g.club).filter(Boolean)));
   $('teams').innerHTML=[...teams].sort().map(t=>`<option value="${esc(t)}"></option>`).join('');
