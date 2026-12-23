@@ -48,6 +48,10 @@ nav a[aria-current]{background:var(--acc);color:#1d1a15;border-color:var(--line)
 nav a.soon{color:var(--mut);cursor:default}
 nav .lockb{font:400 20px/1 var(--px);background:var(--card2);color:var(--ink);border:3px solid var(--line);border-radius:4px;padding:0 12px;min-height:46px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 nav .lockb svg{width:12px;height:15px}
+body:not(.ro) .cue{display:none}
+.cue{margin-top:4px;padding-top:16px;border-top:3px dashed var(--card2)}
+.cue p{margin:0 auto 12px;max-width:40ch;font-weight:500;color:var(--ink)}
+.cue .btn svg{width:12px;height:15px}
 body.ro .acts,body.ro .later,body.ro #add,body.ro #add2,body.ro #madd,body.ro #madd2,body.ro #kadd,body.ro #kadd2{display:none!important}
 nav small{font:500 12px/1 Rubik,sans-serif;background:var(--card2);border:2px solid var(--line);padding:3px 6px;border-radius:3px;color:var(--ink)}
 @media(max-width:480px){nav a{padding:10px;font-size:20px}}
@@ -255,6 +259,7 @@ svg .on{fill:var(--acc)}svg .off{fill:var(--card2)}
       <h3 id="e-h">No grounds yet</h3>
       <p id="e-p">Add the first stadium Fil has been to and it gets its own ticket here.</p>
       <button class="btn" id="add2" type="button">+ Add the first ground</button>
+      <div class="cue"><p class="cue-t" data-what="ground"></p><button class="btn" type="button" data-unlock="1"><svg aria-hidden="true"><use href="#lock"/></svg>Edit</button></div>
     </div>
   </section>
 
@@ -273,6 +278,7 @@ svg .on{fill:var(--acc)}svg .off{fill:var(--card2)}
       <h3 id="me-h">No matches yet</h3>
       <p id="me-p">Log a game Fil has been to: where it was, who he went with and the best moment.</p>
       <button class="btn" id="madd2" type="button">+ Log the first match</button>
+      <div class="cue"><p class="cue-t" data-what="match"></p><button class="btn" type="button" data-unlock="1"><svg aria-hidden="true"><use href="#lock"/></svg>Edit</button></div>
     </div>
   </section>
 
@@ -292,6 +298,7 @@ svg .on{fill:var(--acc)}svg .off{fill:var(--card2)}
       <h3 id="ke-h">No kits yet</h3>
       <p id="ke-p">Hang up the first shirt: the team, the season, the name on the back.</p>
       <button class="btn" id="kadd2" type="button">+ Add the first kit</button>
+      <div class="cue"><p class="cue-t" data-what="kit"></p><button class="btn" type="button" data-unlock="1"><svg aria-hidden="true"><use href="#lock"/></svg>Edit</button></div>
     </div>
   </section>
 
@@ -705,6 +712,7 @@ function render(){
   else renderKits();
   $('status').textContent=mode==='loading'?'Loading the logbook…':mode==='offline'?'Offline. Showing the last copy saved on this device.':editable?'Unlocked. Changes save for every device.':'Viewing. Press Edit and enter the passcode to add or change things.';
   document.body.classList.toggle('ro',!editable);
+  for(const c of document.querySelectorAll('.cue-t'))c.textContent=hasPass?`To add the first ${c.dataset.what}, press Edit and enter the passcode.`:`To add the first ${c.dataset.what}, press Edit and choose a passcode. You only do this once.`;
   $('lockt').textContent=editable?'Lock':'Edit';
 }
 
@@ -1225,6 +1233,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
   if(!editable&&(d.del||d.mdel||d.kdel||d.edit||d.medit||d.kedit||d.log)){openPass();return}
+  if(d.unlock){openPass();return}
   if('tab' in d){tab=d.tab;sel=null;renderMap()}
   else if('sel' in d){sel=d.sel||null;renderMap()}
   else if(d.edit){const r=S.g.items.find(i=>i.id===d.edit);if(r)openGround(r)}
