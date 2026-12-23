@@ -1012,9 +1012,25 @@ async function layer(color,urls,w,h){
   return x.getImageData(0,0,w,h);
 }
 const toHex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
-function modeIn(img,x0,y0,x1,y1){
+// Wikipedia draws a white outline image over each kit part; pixels it covers aren't seen, so skip them.
+let MASKS=null;
+async function loadMasks(){
+  if(MASKS)return MASKS;
+  try{
+    const names=['Kit body.png','Kit left arm.png','Kit right arm.png'],u=await fileUrls(names),sz=[[38,59],[31,59],[31,59]];
+    const m=await Promise.all(names.map(async(n,i)=>{if(!u[n])return null;const im=await loadImg(u[n]);const c=document.createElement('canvas');[c.width,c.height]=sz[i];const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data;const a=new Uint8Array(c.width*c.height);for(let j=0;j<a.length;j++)a[j]=d[j*4+3];return a}));
+    MASKS={b:m[0],l:m[1],r:m[2]};
+  }catch(e){MASKS={}}
+  return MASKS;
+}
+function modeIn(img,x0,y0,x1,y1,mask){
+  const r=modeCount(img,x0,y0,x1,y1,mask);
+  return r||(mask?modeCount(img,x0,y0,x1,y1,null):null);
+}
+function modeCount(img,x0,y0,x1,y1,mask){
   const cnt=new Map();
   for(let y=Math.max(0,Math.floor(y0));y<Math.min(img.height,Math.ceil(y1));y++)for(let x=Math.max(0,Math.floor(x0));x<Math.min(img.width,Math.ceil(x1));x++){
+    if(mask&&mask[y*img.width+x]>200)continue;
     const i=(y*img.width+x)*4,k=((img.data[i]>>4)<<8)|((img.data[i+1]>>4)<<4)|(img.data[i+2]>>4),e=cnt.get(k);
     if(e)e.n++;else cnt.set(k,{n:1,r:img.data[i],g:img.data[i+1],b:img.data[i+2]});
   }
@@ -1028,16 +1044,16 @@ async function buildPx(set){
   const names=[...f('body',pb),...f('left arm',pl),...f('right arm',pr)];
   let urls={};try{urls=await fileUrls(names)}catch(e){}
   const U=(kind,p)=>f(kind,p).map(n=>urls[n]);
-  const [B,L,R]=await Promise.all([layer(body,U('body',pb),38,59),layer(la,U('left arm',pl),31,59),layer(ra,U('right arm',pr),31,59)]);
+  const [B,L,R,M]=await Promise.all([layer(body,U('body',pb),38,59),layer(la,U('left arm',pl),31,59),layer(ra,U('right arm',pr),31,59),loadMasks()]);
   const grid=[];
   for(let y=0;y<17;y++){const row=[];for(let x=0;x<16;x++){
     const r=region(x,y);let c=null;
-    if(r==='b'||(r==='t'&&x>=3&&x<=12)){c=modeIn(B,(x-3)/10*38,(y-1)/15*59,(x-2)/10*38,y/15*59)}
+    if(r==='b'||(r==='t'&&x>=3&&x<=12)){c=modeIn(B,(x-3)/10*38,(y-1)/15*59,(x-2)/10*38,y/15*59,M.b)}
     else if(r==='s'||r==='t'){
       // Wikipedia's arm images show the sleeve as a band from the shoulder (top, next to the body) down to the cuff
       const left=x<3,img=left?L:R,col=left?x:15-x;
       const lx0=15+col*5.3,lx1=lx0+5.3,y0=8+(y-2)*5,y1=y0+5;
-      c=modeIn(img,left?lx0:31-lx1,y0,left?lx1:31-lx0,y1);
+      c=modeIn(img,left?lx0:31-lx1,y0,left?lx1:31-lx0,y1,left?M.l:M.r);
     }
     row.push(c);
   }grid.push(row)}
