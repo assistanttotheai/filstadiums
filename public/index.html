@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groundhopper</title>
+<meta name="description" content="Fil's football logbook: stadiums visited, matches watched and the kit collection."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231d1a15%22 d=%22M3 0h4v1h2v2h1v4H9v2H7v1H3V9H1V7H0V3h1V1h2z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M3 1h4v1h1v1h1v4H8v1H7v1H3V8H2V7H1V3h1V2h1z%22/%3E%3Cpath fill=%22%231d1a15%22 d=%22M4 4h2v2H4zM4 1h2v1H4z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: mown-pitch stripes as the ground, cream game panels with hard pixel shadows, amber buttons, pixel titles over a readable body face. */
+:root{color-scheme:light dark;--g1:light-dark(#7db368,#15301f);--g2:light-dark(#86ba71,#183523);--card:light-dark(#fcf6e8,#1f2b23);--card2:light-dark(#f2e8d0,#283a2f);--ink:light-dark(#1d1a15,#f4eddc);--mut:light-dark(#6a6153,#aeb7a3);--line:light-dark(#1d1a15,#060a07);--acc:#f4a63c;--red:#d8432b;--px:'Jersey 10',ui-monospace,monospace;
+--m-sea:light-dark(#8fcbe6,#14294a);--m-wave:light-dark(#a9daef,#1d3760);--m-land:light-dark(#f4e8c9,#5d7560);--m-fog:light-dark(#b7c2aa,#26382b);--m-border:light-dark(#cdb78a,#40584a);--m-coast:light-dark(#2f4a57,#060d14);--m-visit:#f4a63c;--m-lock:light-dark(#c9cac1,#3a423c);--m-lsea:light-dark(#aebcc3,#1b2430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;font-variant-ligatures:none;font-synthesis:none;overflow-x:clip;background:var(--g1) repeating-linear-gradient(90deg,var(--g1) 0 72px,var(--g2) 72px 144px);min-height:100vh}
+h1,h2,h3{font-family:var(--px);font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+.panel{background:var(--card);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);border-radius:4px}
+.btn{font:400 22px/1 var(--px);background:var(--acc);color:#1d1a15;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);border-radius:4px;padding:11px 18px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 9 8"><rect x="4" y="0" width="1" height="2"/><rect x="3" y="2" width="3" height="1"/><rect x="0" y="3" width="9" height="1"/><rect x="1" y="4" width="7" height="1"/><rect x="2" y="5" width="5" height="1"/><rect x="2" y="6" width="2" height="1"/><rect x="5" y="6" width="2" height="1"/><rect x="1" y="7" width="2" height="1"/><rect x="6" y="7" width="2" height="1"/></symbol>
+  <symbol id="pin" viewBox="0 0 7 9"><g fill="#1d1a15"><rect x="1" y="0" width="5" height="1"/><rect x="0" y="1" width="7" height="4"/><rect x="1" y="5" width="5" height="1"/><rect x="2" y="6" width="3" height="1"/><rect x="3" y="7" width="1" height="2"/></g><g fill="var(--pc)"><rect x="1" y="1" width="5" height="4"/><rect x="2" y="5" width="3" height="1"/><rect x="3" y="6" width="1" height="1"/></g><rect x="3" y="2" width="1" height="2" fill="#fffbe9"/></symbol>
+  <symbol id="lock" viewBox="0 0 8 10"><g fill="currentColor"><rect x="2" y="0" width="4" height="1"/><rect x="1" y="1" width="1" height="3"/><rect x="6" y="1" width="1" height="3"/><rect x="0" y="4" width="8" height="6"/></g><rect x="3" y="6" width="2" height="2" fill="var(--card)"/></symbol>
+</svg>
+<span id="probe" style="position:absolute;visibility:hidden;width:0;height:0;overflow:hidden" aria-hidden="true"></span>
+
+<style>
+.top{padding-top:18px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:10px 14px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand h1{font-size:clamp(34px,5vw,44px)}
+.brand p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{font:400 22px/1 var(--px);color:var(--ink);text-decoration:none;padding:12px 14px;border:3px solid transparent;border-radius:4px;display:inline-flex;gap:8px;align-items:center;min-height:46px}
+nav a[aria-current]{background:var(--acc);color:#1d1a15;border-color:var(--line);box-shadow:3px 3px 0 var(--line)}
+nav a.soon{color:var(--mut);cursor:default}
+nav .lockb{font:400 20px/1 var(--px);background:var(--card2);color:var(--ink);border:3px solid var(--line);border-radius:4px;padding:0 12px;min-height:46px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+nav .lockb svg{width:12px;height:15px}
+body.ro .acts,body.ro .later,body.ro #add,body.ro #add2,body.ro #madd,body.ro #madd2,body.ro #kadd,body.ro #kadd2{display:none!important}
+nav small{font:500 12px/1 Rubik,sans-serif;background:var(--card2);border:2px solid var(--line);padding:3px 6px;border-radius:3px;color:var(--ink)}
+@media(max-width:480px){nav a{padding:10px;font-size:20px}}
+</style>
+<header class="wrap top">
+  <div class="panel bar">
+    <div class="brand">
+      <svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="3" y="0" width="4" height="1" fill="#1d1a15"/><rect x="1" y="1" width="8" height="8" fill="#1d1a15"/><rect x="0" y="3" width="10" height="4" fill="#1d1a15"/><rect x="3" y="9" width="4" height="1" fill="#1d1a15"/>
+        <rect x="3" y="1" width="4" height="8" fill="#fff"/><rect x="2" y="2" width="6" height="6" fill="#fff"/><rect x="1" y="3" width="8" height="4" fill="#fff"/>
+        <rect x="4" y="4" width="2" height="2" fill="#1d1a15"/><rect x="2" y="2" width="1" height="1" fill="#1d1a15"/><rect x="7" y="2" width="1" height="1" fill="#1d1a15"/><rect x="2" y="7" width="1" height="1" fill="#1d1a15"/><rect x="7" y="7" width="1" height="1" fill="#1d1a15"/><rect x="4" y="1" width="2" height="1" fill="#1d1a15"/>
+      </svg>
+      <div><h1>Groundhopper</h1><p>Fil's stadiums, matches and kits</p></div>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#grounds" id="nav-grounds">Stadiums</a>
+      <a href="#matches" id="nav-matches">Matches</a>
+      <a href="#kits" id="nav-kits">Kits</a>
+      <button type="button" class="lockb" id="lockb"><svg aria-hidden="true"><use href="#lock"/></svg><span id="lockt">Edit</span></button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding-top:22px}
+.stage{position:relative}
+.scene{display:block;width:100%;height:clamp(230px,36vw,400px);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);border-radius:4px;background:var(--sky1);
+--sky1:light-dark(#9fd5ee,#0d1530);--sky2:light-dark(#b6e0f1,#141f3c);--sky3:light-dark(#cfeaf1,#1c2a49);--far:light-dark(#a7c4cc,#26324f);--stand:light-dark(#c9473a,#70302a);--stand2:light-dark(#a43a30,#56221e);--roof:light-dark(#ece4d2,#394152);--steel:light-dark(#69757c,#4a5262);--lamp:light-dark(#fff8d8,#fff3b0);--glow:light-dark(transparent,#fff1a530);--sun:light-dark(#ffd65c,#efeadb);--cloud:light-dark(#ffffff,transparent);--twinkle:light-dark(transparent,#e9e6d6);--pa:light-dark(#5e9f4b,#1f4a2c);--pb:light-dark(#68a955,#24532f)}
+.pcard{position:absolute;top:18px;right:18px;width:min(310px,42%);padding:16px 18px}
+.pcard .who{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pcard h2{font-size:46px}
+.pcard .lv{font:400 19px/1 var(--px);background:var(--red);color:#fff;border:2px solid var(--line);padding:5px 8px;border-radius:3px;white-space:nowrap}
+.rank{margin:6px 0 10px;font-weight:600}
+.xp{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;border:3px solid var(--line);padding:3px;background:var(--card2);border-radius:3px}
+.xp i{height:12px}
+.xp i.on{background:var(--acc)}
+.next{margin:6px 0 12px;font-size:14px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:12px 0 0;border-top:3px dashed var(--card2)}
+.stats div{text-align:center}
+.stats dd{margin:0;font:400 36px/1 var(--px)}
+.stats dt{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.pcard{position:static;width:auto;margin-top:18px}}
+</style>
+<section class="wrap hero" aria-label="Fil's player card">
+  <div class="stage">
+    <svg class="scene" viewBox="0 0 240 96" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" role="img" aria-label="Pixel-art stadium with floodlights, a red stand full of fans and a player on the pitch">
+      <rect width="240" height="96" fill="var(--sky1)"/>
+      <rect y="20" width="240" height="10" fill="var(--sky2)"/>
+      <rect y="30" width="240" height="16" fill="var(--sky3)"/>
+      <g fill="var(--twinkle)"><rect x="44" y="6" width="1" height="1"/><rect x="92" y="11" width="1" height="1"/><rect x="128" y="4" width="1" height="1"/><rect x="160" y="15" width="1" height="1"/><rect x="186" y="7" width="1" height="1"/><rect x="58" y="19" width="1" height="1"/><rect x="110" y="21" width="1" height="1"/></g>
+      <g fill="var(--sun)"><rect x="66" y="8" width="10" height="10"/><rect x="64" y="10" width="14" height="6"/><rect x="68" y="6" width="6" height="14"/></g>
+      <g fill="var(--cloud)"><rect x="98" y="12" width="22" height="3"/><rect x="103" y="9" width="11" height="3"/><rect x="150" y="18" width="18" height="3"/><rect x="154" y="15" width="8" height="3"/><rect x="36" y="24" width="16" height="3"/></g>
+      <g fill="var(--far)"><rect x="0" y="36" width="12" height="10"/><rect x="12" y="32" width="8" height="14"/><rect x="38" y="34" width="10" height="12"/><rect x="48" y="38" width="14" height="8"/><rect x="150" y="33" width="9" height="13"/><rect x="159" y="37" width="16" height="9"/><rect x="196" y="35" width="10" height="11"/><rect x="226" y="31" width="14" height="15"/><rect x="84" y="37" width="12" height="9"/></g>
+      <polygon points="17,13 29,13 92,64 0,64" fill="var(--glow)"/>
+      <polygon points="211,13 223,13 240,64 148,64" fill="var(--glow)"/>
+      <rect x="22" y="12" width="2" height="34" fill="var(--steel)"/><rect x="216" y="12" width="2" height="34" fill="var(--steel)"/>
+      <rect x="16" y="5" width="14" height="8" fill="var(--steel)"/><rect x="17" y="6" width="12" height="6" fill="var(--lamp)"/>
+      <rect x="210" y="5" width="14" height="8" fill="var(--steel)"/><rect x="211" y="6" width="12" height="6" fill="var(--lamp)"/>
+      <g fill="var(--steel)"><rect x="17" y="9" width="12" height="1"/><rect x="211" y="9" width="12" height="1"/><rect x="21" y="6" width="1" height="6"/><rect x="25" y="6" width="1" height="6"/><rect x="215" y="6" width="1" height="6"/><rect x="219" y="6" width="1" height="6"/></g>
+      <rect x="8" y="40" width="224" height="3" fill="var(--roof)"/>
+      <rect x="8" y="43" width="224" height="1" fill="var(--steel)"/>
+      <rect x="8" y="44" width="224" height="16" fill="var(--stand)"/>
+      <g fill="var(--stand2)"><rect x="8" y="48" width="224" height="1"/><rect x="8" y="52" width="224" height="1"/><rect x="8" y="56" width="224" height="1"/></g>
+      <g id="crowd"></g>
+      <g fill="var(--steel)"><rect x="64" y="43" width="1" height="17"/><rect x="120" y="43" width="1" height="17"/><rect x="176" y="43" width="1" height="17"/></g>
+      <g><rect x="0" y="60" width="24" height="3" fill="#f4a63c"/><rect x="24" y="60" width="24" height="3" fill="#f4f1e6"/><rect x="48" y="60" width="24" height="3" fill="#2f5aa8"/><rect x="72" y="60" width="24" height="3" fill="#f4f1e6"/><rect x="96" y="60" width="24" height="3" fill="#d8432b"/><rect x="120" y="60" width="24" height="3" fill="#f4a63c"/><rect x="144" y="60" width="24" height="3" fill="#f4f1e6"/><rect x="168" y="60" width="24" height="3" fill="#2f5aa8"/><rect x="192" y="60" width="24" height="3" fill="#f4f1e6"/><rect x="216" y="60" width="24" height="3" fill="#d8432b"/></g>
+      <rect y="63" width="240" height="4" fill="var(--pa)"/><rect y="67" width="240" height="4" fill="var(--pb)"/><rect y="71" width="240" height="5" fill="var(--pa)"/><rect y="76" width="240" height="5" fill="var(--pb)"/><rect y="81" width="240" height="6" fill="var(--pa)"/><rect y="87" width="240" height="9" fill="var(--pb)"/>
+      <g fill="none" stroke="#f1f2e8" stroke-width="1" opacity=".85"><line x1="0" y1="64.5" x2="240" y2="64.5"/><line x1="120.5" y1="64" x2="120.5" y2="96"/><ellipse cx="120.5" cy="80" rx="22" ry="7"/><polyline points="0,68.5 22,68.5 30,92.5 0,92.5"/><polyline points="240,68.5 218,68.5 210,92.5 240,92.5"/></g>
+      <rect x="137" y="84" width="8" height="1" fill="#00000030"/>
+      <rect x="139" y="71" width="3" height="1" fill="#3a2a1e"/><rect x="139" y="72" width="3" height="3" fill="#e0b08a"/>
+      <rect x="138" y="75" width="5" height="4" fill="#d8432b"/><rect x="138" y="79" width="5" height="2" fill="#f4f1e6"/>
+      <rect x="138" y="81" width="1" height="3" fill="#e0b08a"/><rect x="142" y="81" width="1" height="3" fill="#e0b08a"/><rect x="137" y="84" width="2" height="1" fill="#1d1a15"/><rect x="142" y="84" width="2" height="1" fill="#1d1a15"/>
+      <rect x="147" y="85" width="3" height="1" fill="#00000030"/><rect x="147" y="83" width="2" height="2" fill="#ffffff"/>
+    </svg>
+    <div class="panel pcard">
+      <div class="who"><h2>Fil</h2><span class="lv" id="lvl">Level 1</span></div>
+      <p class="rank" id="rank">Rookie</p>
+      <div class="xp" id="xp" aria-hidden="true"></div>
+      <p class="next" id="next"></p>
+      <dl class="stats">
+        <div><dd id="s-g">0</dd><dt>Grounds</dt></div>
+        <div><dd id="s-c">0</dd><dt>Countries</dt></div>
+        <div><dd id="s-m">0</dd><dt>Matches</dt></div>
+        <div><dd id="s-k">0</dd><dt>Kits</dt></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+.log{padding:34px max(16px,4vw) 60px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px}
+.head h2{font-size:clamp(36px,5vw,52px)}
+.head p{margin:4px 0 0;color:var(--mut)}
+.hacts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.seg{display:inline-flex;border:3px solid var(--line);border-radius:4px;overflow:hidden;background:var(--card2)}
+.seg button{font:400 21px/1 var(--px);background:none;color:var(--ink);border:0;padding:0 16px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
+.tools input,.tools select{font:16px Rubik,sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:4px;padding:10px 12px;min-height:46px}
+.tools input{flex:1 1 220px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.chips button{flex:none;font:500 15px Rubik,sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:10px}
+.tk{display:grid;grid-template-columns:92px minmax(0,1fr);background:var(--card);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);border-radius:4px}
+.stub{background:var(--acc);color:#1d1a15;border-right:3px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 6px;text-align:center;font-family:var(--px)}
+.stub b{font-size:48px;line-height:1}
+.stub span{font-size:20px;line-height:1.1}
+.stub.none b{font-size:32px}
+.stub.red{background:var(--red);color:#fff}
+.tk .main{padding:14px 16px 12px}
+.tk h3{font-size:30px}
+.club{margin:4px 0 0;font-weight:600}
+.loc{margin:0;color:var(--mut);font-size:15px}
+.stars{display:flex;gap:3px;margin:8px 0 0}
+.stars svg{width:18px;height:16px}
+.note{margin:8px 0 0;font-size:15px;border-left:3px solid var(--card2);padding-left:10px}
+.tag{display:inline-block;margin:8px 8px 0 0;font-size:13px;background:var(--card2);border-radius:3px;padding:2px 8px}
+.acts{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:8px}
+.acts button{font:500 14px Rubik,sans-serif;background:none;color:var(--mut);border:0;padding:10px 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.acts button:hover{color:var(--ink)}
+.acts button.go{color:var(--ink);font-weight:600}
+svg .on{fill:var(--acc)}svg .off{fill:var(--card2)}
+.empty{text-align:center;padding:40px 20px;margin-top:10px}
+.empty svg{width:120px;height:72px}
+.empty h3{font-size:36px;margin:14px 0 6px}
+.empty p{margin:0 auto 18px;max-width:42ch;color:var(--mut)}
+.status{margin:28px 0 0;font-size:14px;color:#1d1a15;background:#fcf6e8cc;display:inline-block;padding:6px 10px;border-radius:3px}
+:root[data-theme=dark] .status{color:#f4eddc;background:#060a07aa}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .status{color:#f4eddc;background:#060a07aa}}
+</style>
+
+<style>
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:20px}
+@media(min-width:980px){.mapwrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+.mpanel{padding:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px}
+.tabs button{flex:none;font:400 21px/1 var(--px);background:none;color:var(--ink);border:3px solid transparent;border-radius:4px;padding:0 12px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#1d1a15;border-color:var(--line)}
+.tabs button.lk{color:var(--mut)}
+.tabs button.lk[aria-pressed=true]{color:#1d1a15}
+.tabs svg{width:12px;height:15px}
+.tabs em{font:500 13px Rubik,sans-serif;font-style:normal;opacity:.8}
+.mapbox{position:relative;border:3px solid var(--line);border-radius:3px;overflow:hidden;line-height:0;background:var(--m-sea)}
+#map{width:100%;height:auto;display:block;image-rendering:pixelated}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;width:21px;height:27px;padding:0;border:0;background:none;transform:translate(-50%,-100%);cursor:pointer;--pc:#f4a63c;line-height:0}
+.pin svg{width:100%;height:100%}
+.pin:hover{--pc:#ffd06b}
+.pin.on{--pc:#d8432b;z-index:2}
+.veil{position:absolute;inset:0;display:grid;place-items:center;padding:16px;line-height:1.45}
+.veil .panel{padding:18px 22px;text-align:center;max-width:320px}
+.veil svg{width:32px;height:40px;color:var(--ink)}
+.veil h3{font-size:34px;margin:8px 0 4px}
+.veil p{margin:0;color:var(--mut)}
+.side{padding:18px}
+.side h3{font-size:40px}
+.side .sub{margin:4px 0 0;color:var(--mut)}
+.side .tk{box-shadow:none;margin:0}
+.side .back{font:500 14px Rubik,sans-serif;background:none;border:0;color:var(--mut);padding:8px 0;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.side ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.side li{background:var(--card2);border-radius:3px;padding:8px 10px;font-size:15px}
+.side li b{display:block;font-weight:600}
+.side .later{margin-top:16px;padding-top:12px;border-top:3px dashed var(--card2)}
+.side .later p{margin:0 0 6px;font-size:15px}
+.side .later button{font:500 15px Rubik,sans-serif;background:none;border:0;color:var(--ink);padding:6px 0;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;display:block;text-align:start}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--line);margin-right:6px;vertical-align:-1px}
+</style>
+<main class="log wrap">
+  <section id="grounds" aria-labelledby="g-h">
+    <div class="panel head">
+      <div><h2 id="g-h">Grounds visited</h2><p>Every stadium Fil has stood in, one ticket each.</p></div>
+      <div class="hacts">
+        <div class="seg" role="group" aria-label="View"><button type="button" id="v-map" aria-pressed="true">Map</button><button type="button" id="v-list" aria-pressed="false">List</button></div>
+        <button class="btn" id="add" type="button">+ Add a ground</button>
+      </div>
+    </div>
+
+    <div id="mapview" class="mapwrap">
+      <div class="panel mpanel">
+        <div class="tabs" id="tabs" aria-label="Continents"></div>
+        <div class="mapbox" id="mapbox">
+          <canvas id="map" width="264" height="195" aria-label="Pixel map of the continent with a pin for each ground"></canvas>
+          <div class="pins" id="pins"></div>
+          <div class="veil" id="veil" hidden><div class="panel"><svg><use href="#lock"/></svg><h3 id="veil-h">Locked</h3><p id="veil-p"></p></div></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--m-visit)"></i>Visited country</span><span><i style="background:var(--m-land)"></i>Still to visit</span><span><i style="background:var(--m-fog)"></i>Another continent</span></div>
+      </div>
+      <aside class="panel side" id="side" aria-live="polite"></aside>
+    </div>
+
+    <div id="listview" hidden>
+      <div class="tools" id="tools">
+        <input id="q" type="search" placeholder="Search stadium, club or city" aria-label="Search grounds">
+        <select id="sort" aria-label="Sort grounds"><option value="recent">Latest visit first</option><option value="old">First visit first</option><option value="top">Top rated</option><option value="az">A to Z</option></select>
+      </div>
+      <div class="chips" id="chips" aria-label="Filter by country"></div>
+      <div class="grid" id="list"></div>
+    </div>
+
+    <div class="panel empty" id="empty" hidden>
+      <svg viewBox="0 0 40 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="4" width="36" height="2" fill="var(--card2)"/><rect x="2" y="6" width="36" height="8" fill="#c9473a"/><rect x="0" y="14" width="40" height="10" fill="#68a955"/><rect x="0" y="16" width="40" height="2" fill="#5e9f4b"/><rect x="0" y="20" width="40" height="2" fill="#5e9f4b"/><rect x="19" y="14" width="1" height="10" fill="#f1f2e8"/><rect x="25" y="19" width="2" height="2" fill="#fff"/></svg>
+      <h3 id="e-h">No grounds yet</h3>
+      <p id="e-p">Add the first stadium Fil has been to and it gets its own ticket here.</p>
+      <button class="btn" id="add2" type="button">+ Add the first ground</button>
+    </div>
+  </section>
+
+  <section id="matches" aria-labelledby="m-h" hidden>
+    <div class="panel head">
+      <div><h2 id="m-h">Matches watched</h2><p>Every game Fil has seen live, and the moment he'll remember.</p></div>
+      <button class="btn" id="madd" type="button">+ Log a match</button>
+    </div>
+    <div class="tools" id="mtools">
+      <input id="mq" type="search" placeholder="Search teams, ground or people" aria-label="Search matches">
+      <select id="msort" aria-label="Sort matches"><option value="recent">Latest first</option><option value="old">Oldest first</option></select>
+    </div>
+    <div class="grid" id="mlist"></div>
+    <div class="panel empty" id="mempty" hidden>
+      <svg viewBox="0 0 40 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="40" height="24" fill="#68a955"/><rect x="0" y="4" width="40" height="4" fill="#5e9f4b"/><rect x="0" y="12" width="40" height="4" fill="#5e9f4b"/><rect x="0" y="20" width="40" height="4" fill="#5e9f4b"/><rect x="2" y="2" width="36" height="20" fill="none" stroke="#f1f2e8" stroke-width="1"/><rect x="19" y="2" width="1" height="20" fill="#f1f2e8"/><rect x="0" y="9" width="3" height="6" fill="#f1f2e8"/><rect x="37" y="9" width="3" height="6" fill="#f1f2e8"/><rect x="24" y="11" width="2" height="2" fill="#fff"/></svg>
+      <h3 id="me-h">No matches yet</h3>
+      <p id="me-p">Log a game Fil has been to: where it was, who he went with and the best moment.</p>
+      <button class="btn" id="madd2" type="button">+ Log the first match</button>
+    </div>
+  </section>
+
+  <section id="kits" aria-labelledby="k-h" hidden>
+    <div class="panel head">
+      <div><h2 id="k-h">Kit collection</h2><p>Every shirt in Fil's wardrobe, hung up in its own colours.</p></div>
+      <button class="btn" id="kadd" type="button">+ Add a kit</button>
+    </div>
+    <div class="tools" id="ktools">
+      <input id="kq" type="search" placeholder="Search team, season or player" aria-label="Search kits">
+      <select id="ksort" aria-label="Sort kits"><option value="recent">Latest added</option><option value="season">Newest season</option><option value="oldseason">Oldest season</option><option value="az">Team A to Z</option><option value="fav">Favourites first</option></select>
+    </div>
+    <div class="chips" id="kchips" aria-label="Filter by kit type"></div>
+    <div class="kgrid" id="klist"></div>
+    <div class="panel empty" id="kempty" hidden>
+      <div class="eshirt" id="k-eshirt"></div>
+      <h3 id="ke-h">No kits yet</h3>
+      <p id="ke-p">Hang up the first shirt: the team, the season, the name on the back.</p>
+      <button class="btn" id="kadd2" type="button">+ Add the first kit</button>
+    </div>
+  </section>
+
+  <p class="credit">Kit drawings are made from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> kit data and illustrations, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+  <p class="status" id="status">Loading the logbook…</p>
+</main>
+
+<style>
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:22px;margin-top:10px}
+@media(max-width:560px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kb{padding:10px 10px 4px}.kb h3{font-size:23px}.kname{font-size:20px}.ktype{font-size:15px;top:6px;left:6px}.kfav{top:6px;right:6px}.kb .note{display:none}.mini{width:40px;height:40px}.mini svg{width:30px}}
+.kit{background:var(--card);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);border-radius:4px;display:flex;flex-direction:column}
+.hang{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:var(--card2);border-bottom:3px solid var(--line);overflow:hidden}
+.hang>svg{width:72%;height:auto}
+.hang>img{width:100%;height:100%;object-fit:cover;display:block}
+.ktype{position:absolute;top:10px;left:10px;font:400 18px/1 var(--px);background:var(--card);border:2px solid var(--line);border-radius:3px;padding:4px 8px}
+.kfav{position:absolute;top:10px;right:10px;background:var(--card);border:2px solid var(--line);border-radius:3px;padding:5px;line-height:0}
+.kfav svg{width:18px;height:16px}
+.mini{position:absolute;right:8px;bottom:8px;width:52px;height:52px;background:var(--card);border:2px solid var(--line);border-radius:3px;display:grid;place-items:center}
+.mini svg{width:40px;height:auto}
+.kb{padding:12px 14px 8px}
+.kb h3{font-size:28px}
+.kname{margin:6px 0 0;font:400 24px/1 var(--px);letter-spacing:.04em}
+.eshirt{width:110px;margin:0 auto}
+.klink{margin:8px 0 0;font-size:14px}.klink a{color:var(--ink);text-underline-offset:3px}
+.eshirt svg{width:100%;height:auto}
+.kprev{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;background:var(--card2);border:3px solid var(--line);border-radius:4px;padding:10px}
+.kprev>div:first-child svg{width:100%;height:auto;display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.auto{margin:0;font-size:15px;line-height:1.4}
+.auto.busy::after{content:'';display:inline-block;width:8px;height:8px;margin-left:8px;background:var(--acc);animation:blink .7s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.src{display:inline-block;margin-top:4px;font-size:14px;color:var(--ink);text-underline-offset:3px}
+.credit{margin:10px 0 0;font-size:13px;color:#1d1a15;background:#fcf6e8cc;display:inline-block;padding:4px 10px;border-radius:3px}
+.credit a{color:inherit}
+.link{font:500 14px Rubik,sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:40px;cursor:pointer}
+.link:disabled{color:var(--mut);cursor:default}
+#k-adj summary{font-size:14px;color:var(--mut);cursor:pointer;min-height:36px;display:flex;align-items:center}
+.cols label{font-size:14px}
+.fields input[type=color]{padding:4px;height:46px;cursor:pointer}
+.check{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;min-height:46px;align-self:end;cursor:pointer}
+.check input{width:22px!important;height:22px;min-height:0!important;accent-color:var(--acc)}
+.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photo img{width:84px;height:84px;object-fit:cover;border:3px solid var(--line);border-radius:3px}
+.photo button{font:500 14px Rubik,sans-serif;background:none;border:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:40px;cursor:pointer}
+.photo p{margin:0;font-size:14px;color:var(--mut);flex-basis:100%}
+@media(max-width:480px){.kprev{grid-template-columns:90px minmax(0,1fr)}}
+</style>
+<style>
+dialog{width:min(580px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);border-radius:4px}
+dialog::backdrop{background:#0f1a12b3}
+dialog form{padding:20px}
+dialog h2{font-size:40px;margin-bottom:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.fields label,.lab{display:grid;gap:4px;font-weight:500;font-size:15px}
+.fields .full{grid-column:1/-1}
+.fields input,.fields textarea,.fields select{font:16px Rubik,sans-serif;color:var(--ink);background:var(--card2);border:3px solid var(--line);border-radius:4px;padding:10px 12px;min-height:46px;width:100%}
+.fields textarea{min-height:84px;resize:vertical}
+.rate{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px;margin-top:4px}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate label{cursor:pointer;padding:6px;min-width:44px;min-height:44px;display:grid;place-items:center}
+.rate svg{width:28px;height:25px;fill:var(--card2)}
+.rate input:checked~label svg,.rate label:hover svg,.rate label:hover~label svg{fill:var(--acc)}
+.rate input:focus-visible+label{outline:3px solid var(--acc)}
+.pick{display:flex;gap:8px}
+.pick select{flex:1}
+.pick .btn{font-size:15px;padding:0 12px;white-space:nowrap}
+.mm{position:relative;border:3px solid var(--line);border-radius:3px;line-height:0;cursor:crosshair;overflow:hidden;margin-top:4px}
+#mm{width:100%;height:auto;display:block;image-rendering:pixelated}
+.mm .pin{pointer-events:none;--pc:#d8432b}
+.mmrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;margin-top:4px}
+.mmrow p{margin:0;font-size:14px;color:var(--mut)}
+.mmrow button{font:500 14px Rubik,sans-serif;background:none;border:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:40px;cursor:pointer}
+.row{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--card);border:3px solid var(--line);border-radius:4px;padding:8px 8px 8px 16px;font-weight:500;max-width:calc(100% - 32px);z-index:5;min-height:48px}
+.toast button{font:400 20px var(--px);background:var(--acc);color:#1d1a15;border:2px solid var(--line);border-radius:3px;padding:8px 12px;min-height:40px;cursor:pointer}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <form id="form" method="dialog">
+    <h2 id="dlg-h">New ground</h2>
+    <div class="fields">
+      <label class="full">Stadium<input id="f-name" required autocomplete="off" list="known" placeholder="Start typing, e.g. Mestalla"></label>
+      <label class="full">Home club<input id="f-club" autocomplete="off" placeholder="e.g. Valencia CF"></label>
+      <label>City<input id="f-city" autocomplete="off"></label>
+      <label>Country<input id="f-country" autocomplete="off" list="countries"></label>
+      <label>First visit<input id="f-date" type="date"></label>
+      <div>
+        <span class="lab" id="rate-l">Rating</span>
+        <div class="rate" role="radiogroup" aria-labelledby="rate-l">
+          <input type="radio" name="rate" id="r5" value="5"><label for="r5" title="5 stars"><svg><use href="#star"/></svg><span hidden>5</span></label>
+          <input type="radio" name="rate" id="r4" value="4"><label for="r4" title="4 stars"><svg><use href="#star"/></svg><span hidden>4</span></label>
+          <input type="radio" name="rate" id="r3" value="3"><label for="r3" title="3 stars"><svg><use href="#star"/></svg><span hidden>3</span></label>
+          <input type="radio" name="rate" id="r2" value="2"><label for="r2" title="2 stars"><svg><use href="#star"/></svg><span hidden>2</span></label>
+          <input type="radio" name="rate" id="r1" value="1"><label for="r1" title="1 star"><svg><use href="#star"/></svg><span hidden>1</span></label>
+        </div>
+      </div>
+      <div class="full" id="pinbox">
+        <span class="lab">Pin on the map</span>
+        <div class="mm" id="mmbox"><canvas id="mm" width="264" height="195"></canvas><span class="pin" id="mpin" hidden><svg><use href="#pin"/></svg></span></div>
+        <div class="mmrow"><p id="mmhint">Tap the map to place the pin.</p><button type="button" id="mclear">Clear pin</button></div>
+      </div>
+      <label class="full">Best memory<textarea id="f-note" placeholder="The atmosphere, the view, the food…"></textarea></label>
+    </div>
+    <datalist id="countries"></datalist>
+    <datalist id="known"></datalist>
+    <div class="row">
+      <button class="btn ghost" type="button" id="cancel">Cancel</button>
+      <button class="btn" type="submit" id="save">Save ticket</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="mdlg" aria-labelledby="mdlg-h">
+  <form id="mform" method="dialog">
+    <h2 id="mdlg-h">New match</h2>
+    <div class="fields">
+      <label class="full">Ground
+        <span class="pick"><select id="m-ground" required></select><button class="btn ghost" type="button" id="m-newg">+ New ground</button></span>
+      </label>
+      <label>Date<input id="m-date" type="date"></label>
+      <label>Score<input id="m-score" autocomplete="off" placeholder="e.g. 2-1"></label>
+      <label>Home team<input id="m-home" autocomplete="off" list="teams"></label>
+      <label>Away team<input id="m-away" autocomplete="off" list="teams"></label>
+      <label class="full">Who he went with<input id="m-with" autocomplete="off" placeholder="e.g. Rich, Waleed"></label>
+      <label class="full">Best moment<textarea id="m-moment" placeholder="The goal, the chant, the comeback…"></textarea></label>
+    </div>
+    <datalist id="teams"></datalist>
+    <div class="row">
+      <button class="btn ghost" type="button" id="mcancel">Cancel</button>
+      <button class="btn" type="submit" id="msave">Save match</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="kdlg" aria-labelledby="kdlg-h">
+  <form id="kform" method="dialog">
+    <h2 id="kdlg-h">New kit</h2>
+    <div class="fields">
+      <div class="full" id="k-photobox" hidden>
+        <span class="lab">Photo of the shirt</span>
+        <div class="photo" id="k-photo"></div>
+      </div>
+      <label class="full">Football Kit Archive link <span style="color:var(--mut);font-weight:400">(optional)</span><input id="k-link" type="url" inputmode="url" autocomplete="off" placeholder="Paste the kit's page link to fill in the team, season and type"></label>
+      <label class="full">Team<input id="k-club" required autocomplete="off" list="kclubs" placeholder="Start typing, e.g. Valencia CF"></label>
+      <label>Season<input id="k-season" autocomplete="off" placeholder="e.g. 2024/25"></label>
+      <label>Type<select id="k-type"><option value="">Choose</option></select></label>
+      <label>Name on the back<input id="k-player" autocomplete="off" placeholder="e.g. Villa"></label>
+      <label>Number<input id="k-num" autocomplete="off" inputmode="numeric" maxlength="3" placeholder="e.g. 7"></label>
+      <div class="full kprev">
+        <div id="k-prev" aria-hidden="true"></div>
+        <div>
+          <p class="auto" id="k-auto" aria-live="polite"></p>
+          <a class="src" id="k-src" target="_blank" rel="noopener" hidden>See the kit on Wikipedia</a>
+          <details id="k-adj">
+            <summary>Adjust the design</summary>
+            <div class="cols">
+              <label>Main colour<input id="k-p" type="color" value="#ffffff"></label>
+              <label>Second colour<input id="k-q" type="color" value="#1d1a15"></label>
+              <label>Collar and cuffs<input id="k-t" type="color" value="#1d1a15"></label>
+              <label>Pattern<select id="k-pat"></select></label>
+            </div>
+          </details>
+        </div>
+      </div>
+      <label>How he got it<select id="k-how"><option value="">Choose</option><option>Bought</option><option>Gift</option><option>Swap</option><option>Bought at the ground</option><option>Match-worn</option><option>Other</option></select></label>
+      <label class="check"><input id="k-fav" type="checkbox"> Favourite</label>
+      <label class="full">The story<textarea id="k-note" placeholder="Where he found it, who gave it to him…"></textarea></label>
+    </div>
+    <datalist id="kclubs"></datalist>
+    <div class="row">
+      <button class="btn ghost" type="button" id="kcancel">Cancel</button>
+      <button class="btn" type="submit" id="ksave">Hang it up</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pdlg" aria-labelledby="p-h">
+  <form id="pform" method="dialog">
+    <h2 id="p-h">Enter the passcode</h2>
+    <p id="p-intro" style="margin:0 0 14px;color:var(--mut)"></p>
+    <div class="fields">
+      <label class="full">Passcode<input id="p-pass" type="password" autocomplete="current-password" required></label>
+      <label class="check full"><input id="p-keep" type="checkbox" checked> Remember on this device</label>
+    </div>
+    <p id="p-err" role="alert" style="margin:10px 0 0;color:var(--red);font-weight:500"></p>
+    <div class="row">
+      <button class="btn ghost" type="button" id="p-cancel">Cancel</button>
+      <button class="btn" type="submit" id="p-go">Unlock</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="t-msg"></span><button type="button" id="t-undo">Undo</button></div>
+
+<script>
+{
+const $=s=>document.getElementById(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const LEVELS=[[0,'Rookie'],[3,'Away-day regular'],[10,'Groundhopper'],[25,'Travelling legend'],[50,'Hall of famer']];
+const CONT={eu:'Europe',af:'Africa',as:'Asia',na:'North America',sa:'South America',oc:'Oceania'};
+const ORDER=['eu','af','as','na','sa','oc'];
+/* well-known grounds: name, club, city, country, lat, lon */
+const KNOWN=[
+['Estadio de Mestalla','Valencia CF','Valencia','Spain',39.4746,-0.3583],['Ciutat de València','Levante UD','Valencia','Spain',39.4948,-0.3643],['Santiago Bernabéu','Real Madrid','Madrid','Spain',40.4531,-3.6883],['Metropolitano','Atlético de Madrid','Madrid','Spain',40.4362,-3.5995],['Camp Nou','FC Barcelona','Barcelona','Spain',41.3809,2.1228],['RCDE Stadium','RCD Espanyol','Cornellà de Llobregat','Spain',41.3479,2.0757],['Ramón Sánchez-Pizjuán','Sevilla FC','Seville','Spain',37.384,-5.9705],['Benito Villamarín','Real Betis','Seville','Spain',37.3566,-5.9817],['San Mamés','Athletic Club','Bilbao','Spain',43.2641,-2.9494],['Reale Arena','Real Sociedad','San Sebastián','Spain',43.3014,-1.9736],['Estadio de la Cerámica','Villarreal CF','Villarreal','Spain',39.9441,-0.1035],['Balaídos','Celta Vigo','Vigo','Spain',42.2118,-8.7397],['El Sadar','CA Osasuna','Pamplona','Spain',42.7966,-1.637],['Mendizorroza','Deportivo Alavés','Vitoria-Gasteiz','Spain',42.837,-2.688],['Coliseum','Getafe CF','Getafe','Spain',40.3257,-3.7148],['Estadio de Vallecas','Rayo Vallecano','Madrid','Spain',40.3919,-3.6588],['Son Moix','RCD Mallorca','Palma','Spain',39.59,2.63],['Montilivi','Girona FC','Girona','Spain',41.9614,2.8282],['Estadio Gran Canaria','UD Las Palmas','Las Palmas','Spain',28.1,-15.4566],['José Zorrilla','Real Valladolid','Valladolid','Spain',41.6445,-4.7612],['Riazor','Deportivo de La Coruña','A Coruña','Spain',43.3687,-8.4174],['La Rosaleda','Málaga CF','Málaga','Spain',36.734,-4.4265],['Nuevo Los Cármenes','Granada CF','Granada','Spain',37.153,-3.5958],['Butarque','CD Leganés','Leganés','Spain',40.3405,-3.7605],['El Molinón','Sporting Gijón','Gijón','Spain',43.5361,-5.6372],['Carlos Tartiere','Real Oviedo','Oviedo','Spain',43.3605,-5.8698],['Nuevo Mirandilla','Cádiz CF','Cádiz','Spain',36.5027,-6.2729],['Martínez Valero','Elche CF','Elche','Spain',38.2669,-0.6634],['Rico Pérez','Hércules CF','Alicante','Spain',38.352,-0.495],['Nou Castalia','CD Castellón','Castellón de la Plana','Spain',39.986,-0.051],
+['Wembley Stadium','England national team','London','England',51.556,-0.2795],['Old Trafford','Manchester United','Manchester','England',53.4631,-2.2913],['Etihad Stadium','Manchester City','Manchester','England',53.4831,-2.2004],['Anfield','Liverpool FC','Liverpool','England',53.4308,-2.9608],['Hill Dickinson Stadium','Everton','Liverpool','England',53.4245,-3.0003],['Goodison Park','Everton (until 2025)','Liverpool','England',53.4388,-2.9663],['Emirates Stadium','Arsenal','London','England',51.5549,-0.1084],['Tottenham Hotspur Stadium','Tottenham Hotspur','London','England',51.6043,-0.0664],['Stamford Bridge','Chelsea','London','England',51.4817,-0.191],['London Stadium','West Ham United','London','England',51.5387,-0.0166],['Selhurst Park','Crystal Palace','London','England',51.3983,-0.0855],['Craven Cottage','Fulham','London','England',51.4749,-0.2217],['Gtech Community Stadium','Brentford','London','England',51.4907,-0.2886],['Villa Park','Aston Villa','Birmingham','England',52.5092,-1.8848],["St James' Park",'Newcastle United','Newcastle','England',54.9756,-1.6216],['Molineux','Wolverhampton Wanderers','Wolverhampton','England',52.5902,-2.1304],['American Express Stadium','Brighton & Hove Albion','Brighton','England',50.8616,-0.0837],['City Ground','Nottingham Forest','Nottingham','England',52.94,-1.1328],['Vitality Stadium','AFC Bournemouth','Bournemouth','England',50.7352,-1.8383],['Elland Road','Leeds United','Leeds','England',53.7778,-1.5722],['Stadium of Light','Sunderland','Sunderland','England',54.9146,-1.3884],['Turf Moor','Burnley','Burnley','England',53.789,-2.2302],['King Power Stadium','Leicester City','Leicester','England',52.6204,-1.1422],["St Mary's Stadium",'Southampton','Southampton','England',50.9058,-1.3911],['Bramall Lane','Sheffield United','Sheffield','England',53.3703,-1.4709],['Hillsborough','Sheffield Wednesday','Sheffield','England',53.4114,-1.5006],
+['Celtic Park','Celtic','Glasgow','Scotland',55.8497,-4.2055],['Ibrox','Rangers','Glasgow','Scotland',55.853,-4.3093],['Hampden Park','Scotland national team','Glasgow','Scotland',55.8259,-4.252],['Tynecastle','Heart of Midlothian','Edinburgh','Scotland',55.9392,-3.2322],['Easter Road','Hibernian','Edinburgh','Scotland',55.9616,-3.1655],['Pittodrie','Aberdeen','Aberdeen','Scotland',57.1595,-2.0888],['Principality Stadium','Wales national team','Cardiff','Wales',51.4782,-3.1826],['Cardiff City Stadium','Cardiff City','Cardiff','Wales',51.4728,-3.203],['Aviva Stadium','Republic of Ireland national team','Dublin','Ireland',53.3352,-6.2285],
+['Allianz Arena','Bayern Munich','Munich','Germany',48.2188,11.6247],['Signal Iduna Park','Borussia Dortmund','Dortmund','Germany',51.4926,7.4519],['Olympiastadion Berlin','Hertha BSC','Berlin','Germany',52.5147,13.2395],['Stadion An der Alten Försterei','Union Berlin','Berlin','Germany',52.4573,13.5681],['Veltins-Arena','Schalke 04','Gelsenkirchen','Germany',51.5546,7.0676],['BayArena','Bayer Leverkusen','Leverkusen','Germany',51.0383,7.0022],['Red Bull Arena Leipzig','RB Leipzig','Leipzig','Germany',51.3458,12.3483],['Volksparkstadion','Hamburger SV','Hamburg','Germany',53.5872,9.8986],['Millerntor-Stadion','FC St. Pauli','Hamburg','Germany',53.5545,9.9676],['Deutsche Bank Park','Eintracht Frankfurt','Frankfurt','Germany',50.0686,8.6455],['MHPArena','VfB Stuttgart','Stuttgart','Germany',48.7923,9.232],['Borussia-Park','Borussia Mönchengladbach','Mönchengladbach','Germany',51.1746,6.3855],['RheinEnergieStadion','1. FC Köln','Cologne','Germany',50.9335,6.8752],['Weserstadion','Werder Bremen','Bremen','Germany',53.0665,8.8376],['Volkswagen Arena','VfL Wolfsburg','Wolfsburg','Germany',52.4327,10.8039],['Europa-Park Stadion','SC Freiburg','Freiburg','Germany',48.0216,7.8297],['Mewa Arena','Mainz 05','Mainz','Germany',49.9839,8.2244],['PreZero Arena','TSG Hoffenheim','Sinsheim','Germany',49.2381,8.8876],['WWK Arena','FC Augsburg','Augsburg','Germany',48.3233,10.8862],['Merkur Spiel-Arena','Fortuna Düsseldorf','Düsseldorf','Germany',51.2617,6.7331],
+['San Siro','AC Milan and Inter','Milan','Italy',45.4781,9.124],['Stadio Olimpico','AS Roma and Lazio','Rome','Italy',41.9341,12.4547],['Allianz Stadium','Juventus','Turin','Italy',45.1096,7.6413],['Stadio Diego Armando Maradona','Napoli','Naples','Italy',40.828,14.193],['Stadio Artemio Franchi','Fiorentina','Florence','Italy',43.7808,11.2823],['Gewiss Stadium','Atalanta','Bergamo','Italy',45.7089,9.6808],['Stadio Luigi Ferraris','Genoa and Sampdoria','Genoa','Italy',44.4164,8.9526],["Stadio Renato Dall'Ara",'Bologna','Bologna','Italy',44.4925,11.3097],['Stadio Olimpico Grande Torino','Torino','Turin','Italy',45.0417,7.65],['Stadio Bentegodi','Hellas Verona','Verona','Italy',45.4354,10.9686],['Bluenergy Stadium','Udinese','Udine','Italy',46.0815,13.2001],['Unipol Domus','Cagliari','Cagliari','Italy',39.1999,9.1376],['Stadio Giuseppe Sinigaglia','Como 1907','Como','Italy',45.8139,9.0723],
+['Parc des Princes','Paris Saint-Germain','Paris','France',48.8414,2.253],['Stade de France','France national team','Saint-Denis','France',48.9245,2.3602],['Orange Vélodrome','Olympique de Marseille','Marseille','France',43.2699,5.3959],['Groupama Stadium','Olympique Lyonnais','Lyon','France',45.7653,4.9822],['Stade Pierre-Mauroy','Lille OSC','Lille','France',50.6119,3.1305],['Allianz Riviera','OGC Nice','Nice','France',43.7051,7.1926],['Stade Louis II','AS Monaco','Monaco','Monaco',43.7276,7.4156],['Stade Bollaert-Delelis','RC Lens','Lens','France',50.4328,2.815],['Roazhon Park','Stade Rennais','Rennes','France',48.1075,-1.7128],['Stade Geoffroy-Guichard','AS Saint-Étienne','Saint-Étienne','France',45.4608,4.3903],['Stade de la Beaujoire','FC Nantes','Nantes','France',47.2559,-1.5246],['Stade de la Meinau','RC Strasbourg','Strasbourg','France',48.5602,7.7553],
+['Estádio da Luz','Benfica','Lisbon','Portugal',38.7527,-9.1847],['Estádio José Alvalade','Sporting CP','Lisbon','Portugal',38.7612,-9.1609],['Estádio do Dragão','FC Porto','Porto','Portugal',41.1617,-8.5838],['Estádio Municipal de Braga','SC Braga','Braga','Portugal',41.5626,-8.43],['Estádio D. Afonso Henriques','Vitória SC','Guimarães','Portugal',41.4459,-8.301],
+['Johan Cruijff ArenA','Ajax','Amsterdam','Netherlands',52.3143,4.9419],['De Kuip','Feyenoord','Rotterdam','Netherlands',51.8939,4.5231],['Philips Stadion','PSV','Eindhoven','Netherlands',51.4417,5.4675],['AFAS Stadion','AZ Alkmaar','Alkmaar','Netherlands',52.6125,4.7425],['De Grolsch Veste','FC Twente','Enschede','Netherlands',52.2366,6.8375],
+['Jan Breydel Stadium','Club Brugge','Bruges','Belgium',51.1931,3.1806],['Lotto Park','RSC Anderlecht','Brussels','Belgium',50.8343,4.2983],['King Baudouin Stadium','Belgium national team','Brussels','Belgium',50.8953,4.3341],['Bosuilstadion','Royal Antwerp','Antwerp','Belgium',51.2321,4.4721],
+['Rams Park','Galatasaray','Istanbul','Turkey',41.1033,28.9908],['Şükrü Saracoğlu Stadium','Fenerbahçe','Istanbul','Turkey',40.9878,29.0369],['Tüpraş Stadium','Beşiktaş','Istanbul','Turkey',41.0393,29.0074],
+['Karaiskakis Stadium','Olympiacos','Piraeus','Greece',37.9465,23.6643],['OPAP Arena','AEK Athens','Athens','Greece',38.0365,23.7525],['Toumba Stadium','PAOK','Thessaloniki','Greece',40.6136,22.9725],
+['Ernst-Happel-Stadion','Austria national team','Vienna','Austria',48.2075,16.4205],['Allianz Stadion Wien','Rapid Wien','Vienna','Austria',48.1983,16.2664],['Red Bull Arena Salzburg','Red Bull Salzburg','Salzburg','Austria',47.8163,12.9983],['St. Jakob-Park','FC Basel','Basel','Switzerland',47.5416,7.6203],['Stadion Wankdorf','BSC Young Boys','Bern','Switzerland',46.9632,7.4646],['Parken','FC Copenhagen','Copenhagen','Denmark',55.7025,12.5722],['Strawberry Arena','AIK and Sweden national team','Solna','Sweden',59.3725,18.0003],['Ullevaal Stadion','Norway national team','Oslo','Norway',59.9488,10.7343],
+['PGE Narodowy','Poland national team','Warsaw','Poland',52.2395,21.0458],['Stadion Wojska Polskiego','Legia Warsaw','Warsaw','Poland',52.2206,21.0405],['Fortuna Arena','Slavia Prague','Prague','Czechia',50.07,14.4719],['epet ARENA','Sparta Prague','Prague','Czechia',50.0997,14.4161],['Stadion Maksimir','Dinamo Zagreb','Zagreb','Croatia',45.8188,16.018],['Poljud','Hajduk Split','Split','Croatia',43.5197,16.4319],['Rajko Mitić Stadium','Red Star Belgrade','Belgrade','Serbia',44.7832,20.465],['Puskás Aréna','Hungary national team','Budapest','Hungary',47.5031,19.0978],['Arena Națională','Romania national team','Bucharest','Romania',44.4373,26.1524],['Olimpiyskiy Stadium','Dynamo Kyiv','Kyiv','Ukraine',50.4333,30.5217]
+];
+const KN=new Map(KNOWN.map(k=>[N(k[0]),k]));
+
+const S={g:{col:'stadiums',ls:'groundhopper.stadiums',items:[]},m:{col:'matches',ls:'groundhopper.matches',items:[]},k:{col:'kits',ls:'groundhopper.kits',items:[]}};
+let mode='loading',db=null,GEO=null,LOOK=new Map();
+let view='grounds',gview=lsGet('gh.view')==='list'?'list':'map',tab='eu',sel=null;
+let q='',sort='recent',country='',mq='',msort='recent',kq='',ksort='recent',ktype='',assets=null;
+let editing=null,fpin=null,mediting=null,afterGround=null,undoFn=null,toastT=0;
+
+/* crowd pixels in the stand */
+{
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const cols=['#f4eddc','#1d1a15','#f4a63c','#2f5aa8','#e0b08a','#f4f1e6','#8a2a22'];
+  let h='';
+  for(let y=45;y<60;y+=2){if(y===49||y===53||y===57)continue;for(let x=9;x<231;x+=2){if(rnd()<.72)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${cols[Math.floor(rnd()*cols.length)]}"/>`}}
+  for(let y=46;y<60;y+=4){for(let x=10;x<231;x+=2){if(rnd()<.55)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${cols[Math.floor(rnd()*cols.length)]}"/>`}}
+  $('crowd').innerHTML=h;
+}
+$('known').innerHTML=KNOWN.map(k=>`<option value="${esc(k[0])}">${esc(k[1])}</option>`).join('');
+
+/* ---------- geography ---------- */
+const RAD=Math.PI/180;
+function fwd(m,lon,lat){const p=lat*RAD,P0=m.p0*RAD,dl=(lon-m.l0)*RAD;const den=1+Math.sin(P0)*Math.sin(p)+Math.cos(P0)*Math.cos(p)*Math.cos(dl);if(den<1e-6)return[-1e9,-1e9];const k=Math.sqrt(2/den);const x=k*Math.cos(p)*Math.sin(dl),y=k*(Math.cos(P0)*Math.sin(p)-Math.sin(P0)*Math.cos(p)*Math.cos(dl));return[(x-m.x0)/m.s,(m.y1-y)/m.s]}
+function inv(m,gx,gy){const x=m.x0+gx*m.s,y=m.y1-gy*m.s,L0=m.l0*RAD,P0=m.p0*RAD,r=Math.hypot(x,y)||1e-12,c=2*Math.asin(Math.min(1,r/2));const p=Math.asin(Math.cos(c)*Math.sin(P0)+y*Math.sin(c)*Math.cos(P0)/r);const l=L0+Math.atan2(x*Math.sin(c),r*Math.cos(P0)*Math.cos(c)-y*Math.sin(P0)*Math.sin(c));return[((l/RAD+540)%360)-180,p/RAD]}
+const mapOf=k=>GEO?.maps.find(m=>m.k===k);
+const look=c=>LOOK.get(N(c));
+const hasPin=g=>typeof g.lat==='number'&&typeof g.lon==='number';
+function pixAt(m,lon,lat){const[x,y]=fwd(m,lon,lat);if(x<0||y<0||x>=m.w||y>=m.h)return 0;return m.g[Math.floor(y)*m.w+Math.floor(x)]}
+function contOf(g){
+  const v=look(g.country);if(v)return v.cont;
+  if(GEO&&hasPin(g))for(const m of GEO.maps){const i=pixAt(m,g.lon,g.lat);if(i&&GEO.countries[i-1].c===m.k)return m.k}
+  return null;
+}
+const unlocked=()=>{const s=new Set(['eu']);for(const g of S.g.items){const c=contOf(g);if(c)s.add(c)}return s};
+const canon=c=>{const v=look(c);return v?v.n:String(c||'').trim()};
+function visitedIdx(){const s=new Set();for(const g of S.g.items){const v=look(g.country);if(v)s.add(v.i);else if(GEO&&hasPin(g)){for(const m of GEO.maps){const i=pixAt(m,g.lon,g.lat);if(i){s.add(i-1);break}}}}return s}
+
+function colour(v){const p=$('probe');p.style.color=`var(${v})`;return (getComputedStyle(p).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number)}
+function paint(cv,m,locked,visited){
+  cv.width=m.w;cv.height=m.h;
+  const ctx=cv.getContext('2d'),im=ctx.createImageData(m.w,m.h),d=im.data;
+  const P={sea:colour('--m-sea'),wave:colour('--m-wave'),land:colour('--m-land'),fog:colour('--m-fog'),bord:colour('--m-border'),coast:colour('--m-coast'),visit:colour('--m-visit'),lock:colour('--m-lock'),lsea:colour('--m-lsea')};
+  const g=m.g,w=m.w,h=m.h,C=GEO.countries;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const i=y*w+x,v=g[i];let c;
+    if(!v){
+      const nb=(x>0&&g[i-1])||(x<w-1&&g[i+1])||(y>0&&g[i-w])||(y<h-1&&g[i+w]);
+      c=nb?P.coast:locked?P.lsea:(y%5===2&&(x+(y%10===2?0:7))%14<3)?P.wave:P.sea;
+    }else{
+      const mine=C[v-1].c===m.k;
+      c=!mine?P.fog:locked?P.lock:visited.has(v-1)?P.visit:P.land;
+      const r=x<w-1?g[i+1]:0,dn=y<h-1?g[i+w]:0;
+      if(mine&&((r&&r!==v)||(dn&&dn!==v)))c=P.bord;
+    }
+    d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255;
+  }
+  ctx.putImageData(im,0,0);
+}
+const pinHTML=(m,g,dx,on)=>{const[x,y]=fwd(m,g.lon,g.lat);return `<button type="button" class="pin${on?' on':''}" style="left:${x/m.w*100}%;top:${y/m.h*100}%;margin-left:${dx}px" data-sel="${esc(g.id)}" aria-label="${esc(g.name)}" title="${esc(g.name)}"><svg><use href="#pin"/></svg></button>`};
+
+async function loadGeo(){
+  try{const r=await fetch('map.json');if(!r.ok)throw 0;GEO=await r.json()}catch(e){GEO=null;$('mapbox').innerHTML='<p style="padding:30px;line-height:1.5">The map could not load. The list view still works.</p>';return}
+  for(const m of GEO.maps){const g=new Uint16Array(m.w*m.h);let p=0;for(let i=0;i<m.rle.length;i+=2){g.fill(m.rle[i],p,p+m.rle[i+1]);p+=m.rle[i+1]}m.g=g;delete m.rle}
+  GEO.countries.forEach((c,i)=>{const v={i,cont:c.c,p:c.p,n:c.n};LOOK.set(N(c.n),v);for(const a of c.a)if(!LOOK.has(N(a)))LOOK.set(N(a),v)});
+  for(const[k,v]of Object.entries(GEO.aliases))LOOK.set(N(k),{i:v.i,cont:'eu',p:v.p,n:k});
+  for(const[a,b]of Object.entries({turkey:'turkiye',usa:'united states',us:'united states',america:'united states',uk:'united kingdom','great britain':'united kingdom',britain:'united kingdom',bosnia:'bosnia and herzegovina'})){const v=LOOK.get(b);if(v)LOOK.set(a,v)}
+  const names=[...GEO.countries.map(c=>c.n),...Object.keys(GEO.aliases)].filter(n=>!/\./.test(n)).sort((a,b)=>a.localeCompare(b));
+  $('countries').innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join('');
+  render();
+}
+
+/* ---------- rendering ---------- */
+const parseD=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return y?new Date(y,m-1,d):null};
+const stars=n=>[1,2,3,4,5].map(i=>`<svg viewBox="0 0 9 8" aria-hidden="true"><use href="#star" class="${i<=n?'on':'off'}"/></svg>`).join('');
+const stub=(s,cls='')=>{const d=parseD(s);return d?`<div class="stub ${cls}"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span><span>${d.getFullYear()}</span></div>`:`<div class="stub none ${cls}"><b>?</b><span>Date</span></div>`};
+const matchesAt=id=>S.m.items.filter(m=>m.groundId===id);
+const plural=(n,w)=>`${n} ${w}${n===1?'':'es'}`;
+
+function level(n){let i=0;while(i<LEVELS.length-1&&n>=LEVELS[i+1][0])i++;const nx=LEVELS[i+1];return{i,name:LEVELS[i][1],pct:nx?(n-LEVELS[i][0])/(nx[0]-LEVELS[i][0]):1,left:nx?nx[0]-n:0,nextName:nx?nx[1]:''}}
+function renderCard(){
+  const n=S.g.items.length,L=level(n);
+  $('lvl').textContent='Level '+(L.i+1);$('rank').textContent=L.name;
+  const on=Math.round(L.pct*10);
+  $('xp').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('');
+  $('next').textContent=L.left?`${L.left} more ground${L.left>1?'s':''} to ${L.nextName}`:'Top level reached';
+  $('s-g').textContent=n;
+  $('s-c').textContent=new Set(S.g.items.map(g=>N(canon(g.country))).filter(Boolean)).size;
+  $('s-m').textContent=S.m.items.length;
+  $('s-k').textContent=S.k.items.length;
+}
+
+function ticket(g){
+  const loc=[g.city,g.country].map(s=>(s||'').trim()).filter(Boolean).join(', ');
+  const mc=matchesAt(g.id).length;
+  return `<article class="tk">${stub(g.date)}<div class="main"><h3>${esc(g.name)}</h3>${g.club?`<p class="club">${esc(g.club)}</p>`:''}${loc?`<p class="loc">${esc(loc)}</p>`:''}${g.rating?`<div class="stars" aria-label="${g.rating} out of 5 stars">${stars(g.rating)}</div>`:''}${g.note?`<p class="note">${esc(g.note)}</p>`:''}<div>${mc?`<span class="tag">${plural(mc,'match')}</span>`:''}${hasPin(g)?'':'<span class="tag">No pin yet</span>'}</div><div class="acts"><button type="button" class="go" data-log="${esc(g.id)}">Log a match here</button><button type="button" data-edit="${esc(g.id)}">Edit</button><button type="button" data-del="${esc(g.id)}">Remove</button></div></div></article>`;
+}
+
+function renderTabs(){
+  const un=unlocked(),cnt={};for(const g of S.g.items){const c=contOf(g);if(c)cnt[c]=(cnt[c]||0)+1}
+  $('tabs').innerHTML=ORDER.map(k=>{const lk=!un.has(k);return `<button type="button" data-tab="${k}" class="${lk?'lk':''}" aria-pressed="${tab===k}">${lk?'<svg aria-label="Locked"><use href="#lock"/></svg>':''}${CONT[k]}${!lk&&cnt[k]?` <em>${cnt[k]}</em>`:''}</button>`}).join('');
+}
+function renderMap(){
+  renderTabs();
+  if(!GEO)return;
+  const m=mapOf(tab),locked=!unlocked().has(tab);
+  paint($('map'),m,locked,visitedIdx());
+  $('veil').hidden=!locked;
+  if(locked){$('veil-h').textContent=`${CONT[tab]} is locked`;$('veil-p').textContent=`Log a ground in ${CONT[tab]} to unlock this map.`}
+  const seen={};
+  $('pins').innerHTML=locked?'':S.g.items.filter(hasPin).map(g=>{const[x,y]=fwd(m,g.lon,g.lat);if(x<0||y<0||x>m.w||y>m.h)return'';const k=Math.round(x/3)+','+Math.round(y/3);const n=seen[k]=(seen[k]||0)+1;return{g,dx:(n-1)*9,y}}).filter(Boolean).sort((a,b)=>a.y-b.y).map(p=>pinHTML(m,p.g,p.dx,sel===p.g.id)).join('');
+  renderSide();
+}
+function renderSide(){
+  const g=S.g.items.find(i=>i.id===sel);
+  if(g){
+    const ms=matchesAt(g.id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    $('side').innerHTML=`<button type="button" class="back" data-sel="">Back to ${esc(CONT[tab])}</button>${ticket(g)}${ms.length?`<ul>${ms.map(m=>`<li><b>${esc(mTitle(m))}</b>${m.date?esc(fmtD(m.date)):''}${m.moment?` · ${esc(m.moment)}`:''}</li>`).join('')}</ul>`:''}`;
+    return;
+  }
+  const un=unlocked(),locked=!un.has(tab);
+  const here=S.g.items.filter(x=>contOf(x)===tab);
+  const cs=new Set(here.map(x=>N(canon(x.country))).filter(Boolean));
+  const nopin=S.g.items.filter(x=>!hasPin(x)&&(contOf(x)===tab||(!contOf(x)&&tab==='eu')));
+  let h=`<h3>${esc(CONT[tab])}</h3>`;
+  if(locked)h+=`<p class="sub">Not unlocked yet. The first ground Fil logs here opens up the map.</p><p class="sub">${un.size} of 6 continents unlocked.</p>`;
+  else{
+    h+=`<p class="sub">${here.length?`${here.length} ground${here.length>1?'s':''} in ${cs.size} countr${cs.size===1?'y':'ies'}.`:'No grounds here yet.'} ${here.length?'Tap a pin to see its ticket.':''}</p>`;
+    if(!S.g.items.length)h+=`<p class="sub">Add a ground and its pin drops on the map.</p>`;
+  }
+  if(nopin.length)h+=`<div class="later"><p>${nopin.length} ground${nopin.length>1?'s need':' needs'} a pin:</p>${nopin.map(x=>`<button type="button" data-edit="${esc(x.id)}">Place ${esc(x.name)}</button>`).join('')}</div>`;
+  $('side').innerHTML=h;
+}
+
+function chipsData(){const m=new Map();for(const i of S.g.items){const n=canon(i.country),k=N(n);if(!k)continue;const e=m.get(k)||{name:n,n:0};e.n++;m.set(k,e)}return[...m.entries()].sort((a,b)=>b[1].n-a[1].n||a[1].name.localeCompare(b[1].name))}
+function visibleG(){
+  const t=N(q);
+  let r=S.g.items.filter(i=>(!country||N(canon(i.country))===country)&&(!t||[i.name,i.club,i.city,i.country,i.note].some(v=>N(v).includes(t))));
+  const dv=i=>i.date||'';
+  if(sort==='recent')r.sort((a,b)=>dv(b).localeCompare(dv(a))||(b.created||0)-(a.created||0));
+  if(sort==='old')r.sort((a,b)=>(dv(a)||'9999').localeCompare(dv(b)||'9999'));
+  if(sort==='top')r.sort((a,b)=>(b.rating||0)-(a.rating||0)||a.name.localeCompare(b.name));
+  if(sort==='az')r.sort((a,b)=>a.name.localeCompare(b.name));
+  return r;
+}
+function renderList(){
+  const cs=chipsData();
+  if(country&&!cs.some(([k])=>k===country))country='';
+  $('chips').hidden=cs.length<2;
+  $('chips').innerHTML=`<button type="button" data-c="" aria-pressed="${!country}">All</button>`+cs.map(([k,e])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${country===k}">${esc(e.name)} · ${e.n}</button>`).join('');
+  const r=visibleG();
+  $('list').innerHTML=r.map(ticket).join('');
+  $('tools').hidden=!S.g.items.length;
+  const none=!S.g.items.length&&mode!=='loading',miss=S.g.items.length&&!r.length;
+  $('empty').hidden=!(none||(gview==='list'&&miss));
+  $('e-h').textContent=miss?'No grounds match':'No grounds yet';
+  $('e-p').textContent=miss?'Try another search or country.':'Add the first stadium Fil has been to and it gets its own ticket and a pin on the map.';
+  $('add2').hidden=!!miss;
+}
+
+const fmtD=s=>{const d=parseD(s);return d?`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`:''};
+const gName=m=>S.g.items.find(g=>g.id===m.groundId)?.name||m.groundName||'Unknown ground';
+function mTitle(m){const sc=(m.score||'').replace(/\s*[-:–]\s*/,'\u2060–\u2060');if(m.home&&m.away)return `${m.home} ${sc||'v'} ${m.away}`;return m.home||m.away||`Match at ${gName(m)}`}
+function visibleM(){
+  const t=N(mq);
+  let r=S.m.items.filter(m=>!t||[m.home,m.away,gName(m),m.with,m.moment].some(v=>N(v).includes(t)));
+  r.sort((a,b)=>msort==='old'?(a.date||'9999').localeCompare(b.date||'9999'):(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+  return r;
+}
+function renderMatches(){
+  const r=visibleM();
+  $('mlist').innerHTML=r.map(m=>{const g=S.g.items.find(x=>x.id===m.groundId);const where=[gName(m),g?.city].filter(Boolean).join(', ');return `<article class="tk">${stub(m.date,'red')}<div class="main"><h3>${esc(mTitle(m))}</h3><p class="club">at ${esc(where)}</p>${m.with?`<p class="loc">With ${esc(m.with)}</p>`:''}${m.moment?`<p class="note">${esc(m.moment)}</p>`:''}<div class="acts"><button type="button" data-medit="${esc(m.id)}">Edit</button><button type="button" data-mdel="${esc(m.id)}">Remove</button></div></div></article>`}).join('');
+  $('mtools').hidden=!S.m.items.length;
+  const none=!S.m.items.length&&mode!=='loading',miss=S.m.items.length&&!r.length;
+  $('mempty').hidden=!(none||miss);
+  $('me-h').textContent=miss?'No matches match':'No matches yet';
+  $('me-p').textContent=miss?'Try another search.':'Log a game Fil has been to: where it was, who he went with and the best moment.';
+  $('madd2').hidden=!!miss;
+  const teams=new Set(S.m.items.flatMap(m=>[m.home,m.away]).filter(Boolean).concat(S.g.items.map(g=>g.club).filter(Boolean)));
+  $('teams').innerHTML=[...teams].sort().map(t=>`<option value="${esc(t)}"></option>`).join('');
+}
+
+function render(){
+  renderCard();
+  for(const v of['grounds','matches','kits']){$(v).hidden=view!==v;$('nav-'+v).toggleAttribute('aria-current',view===v)}
+  if(view==='grounds'){
+    $('mapview').hidden=gview!=='map';$('listview').hidden=gview!=='list';
+    $('v-map').setAttribute('aria-pressed',gview==='map');$('v-list').setAttribute('aria-pressed',gview==='list');
+    if(gview==='map')renderMap();
+    renderList();
+  }else if(view==='matches')renderMatches();
+  else renderKits();
+  $('status').textContent=mode==='loading'?'Loading the logbook…':mode==='offline'?'Offline. Showing the last copy saved on this device.':editable?'Unlocked. Changes save for every device.':'Viewing. Press Edit and enter the passcode to add or change things.';
+  document.body.classList.toggle('ro',!editable);
+  $('lockt').textContent=editable?'Lock':'Edit';
+}
+
+/* ---------- kits ---------- */
+const KTYPES=['Home','Away','Third','Goalkeeper','Special','Training','Retro'];
+const PATS={plain:'Plain',stripes:'Stripes',hoops:'Hoops',halves:'Halves',sash:'Sash',sleeves:'Contrast sleeves',band:'Chest band',centre:'Centre stripe'};
+/* team, main colour, second colour, pattern (home kits, roughly) */
+const PRESETS=[['Valencia CF','#ffffff','#111111','plain'],['Levante UD','#1d3f8f','#b3122e','stripes'],['Real Madrid','#ffffff','#c9a227','plain'],['FC Barcelona','#a50044','#004d98','stripes'],['Atlético de Madrid','#cb3524','#ffffff','stripes'],['Athletic Club','#ee2523','#ffffff','stripes'],['Real Betis','#00954c','#ffffff','stripes'],['Sevilla FC','#ffffff','#d71920','plain'],['Real Sociedad','#0067b1','#ffffff','stripes'],['Villarreal CF','#ffe667','#005187','plain'],['Celta Vigo','#8ac3ee','#e5254e','plain'],['Manchester United','#da291c','#111111','plain'],['Manchester City','#6cabdd','#ffffff','plain'],['Liverpool FC','#c8102e','#ffffff','plain'],['Arsenal','#ef0107','#ffffff','sleeves'],['Chelsea','#034694','#ffffff','plain'],['Tottenham Hotspur','#ffffff','#132257','plain'],['Newcastle United','#111111','#ffffff','stripes'],['Aston Villa','#670e36','#95bfe5','sleeves'],['West Ham United','#7a263a','#1bb1e7','sleeves'],['Everton','#003399','#ffffff','plain'],['Celtic','#018749','#ffffff','hoops'],['Rangers','#1b458f','#ffffff','plain'],['Bayern Munich','#dc052d','#ffffff','plain'],['Borussia Dortmund','#fde100','#111111','plain'],['Juventus','#ffffff','#111111','stripes'],['AC Milan','#fb090b','#111111','stripes'],['Inter','#010e80','#111111','stripes'],['AS Roma','#8e1f2f','#f0bc42','plain'],['Lazio','#87d8f7','#ffffff','plain'],['Napoli','#12a0d7','#ffffff','plain'],['Paris Saint-Germain','#004170','#da291c','centre'],['Olympique de Marseille','#ffffff','#2faee0','plain'],['Ajax','#ffffff','#d2122e','centre'],['Feyenoord','#ffffff','#d2122e','halves'],['PSV','#ed1c24','#ffffff','stripes'],['Benfica','#e30613','#ffffff','plain'],['FC Porto','#003893','#ffffff','stripes'],['Sporting CP','#008057','#ffffff','hoops'],['Galatasaray','#a90432','#fdb912','halves'],['Fenerbahçe','#002d72','#ffed00','stripes'],['Boca Juniors','#103f79','#f3b229','band'],['River Plate','#ffffff','#e2001a','sash'],['Flamengo','#c4161c','#111111','hoops'],['Argentina','#75aadb','#ffffff','stripes'],['Brazil','#ffdc02','#009b3a','plain'],['England','#ffffff','#00247d','plain'],['Spain','#c60b1e','#ffc400','plain'],['Germany','#ffffff','#111111','plain'],['Italy','#0066b2','#ffffff','plain'],['France','#002654','#ed2939','plain'],['Netherlands','#f36c21','#111111','plain'],['Portugal','#c8102e','#006600','plain'],
+['Bengaluru FC','#1a3e8f','#ffffff','plain'],['FC Goa','#f26722','#1d3d8f','plain'],['Kerala Blasters FC','#ffc20e','#1c3f94','plain'],['Mumbai City FC','#57b6e5','#1d2b5b','plain'],['Chennaiyin FC','#1f3e8e','#d4a017','plain'],['Odisha FC','#5a2a82','#d4a017','plain'],['Churchill Brothers','#d71920','#ffffff','plain'],['Hyderabad FC','#ffd200','#111111','plain'],['Mohammedan SC','#111111','#ffffff','stripes'],
+['Lech Poznań','#1d4b9c','#ffffff','plain'],['Cracovia','#d71920','#ffffff','stripes'],['Śląsk Wrocław','#007a3d','#ffffff','plain'],['Widzew Łódź','#c8102e','#ffffff','plain'],['Pogoń Szczecin','#002b5c','#8a1538','stripes'],['Jagiellonia Białystok','#ffd200','#d71920','plain'],['Korona Kielce','#ffd200','#c8102e','plain'],['Zagłębie Lubin','#f26a21','#00703c','plain'],['Radomiak Radom','#00843d','#ffffff','plain'],['Wisła Płock','#1d4b9c','#ffffff','plain'],['Lechia Gdańsk','#00843d','#ffffff','plain'],['Arka Gdynia','#ffd200','#1d3f8f','plain']];
+/* more clubs to suggest by name; their kits come from Wikipedia */
+const MORETEAMS=['Mohun Bagan Super Giant','East Bengal FC','NorthEast United FC','Punjab FC','Inter Kashi','SC Delhi','Jamshedpur FC','Legia Warsaw','Raków Częstochowa','Górnik Zabrze','Wisła Kraków','GKS Katowice','Motor Lublin','Piast Gliwice','Wieczysta Kraków','Bruk-Bet Termalica Nieciecza'];
+const PR=new Map(PRESETS.map(p=>[N(p[0]),p]));
+const hexOk=c=>/^#[0-9a-f]{6}$/i.test(c||'');
+const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
+const ink=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);return .2126*r+.7152*g+.0722*b>.55?'#1d1a15':'#ffffff'};
+function region(x,y){
+  if(x<0||x>15||y<1||y>15)return'';
+  if(y===1)return(x>=4&&x<=6)||(x>=9&&x<=11)?'b':'';
+  if(y===2){if(x===7||x===8)return't';if(x<2||x>13)return'';return x<3||x>12?'s':'b'}
+  if(y===3){if(x<1||x>14)return'';return x<3||x>12?'s':'b'}
+  if(y<=5)return x<3||x>12?'s':'b';
+  if(y===6)return x<3||x>12?'t':'b';
+  return x>=3&&x<=12?'b':'';
+}
+function shirtSVG(p,q,pat,num,t,px){
+  const P=hexOk(p)?p:'#ffffff',Q=hexOk(q)?q:'#1d1a15',T=hexOk(t)?t:Q;
+  const okpx=px&&Array.isArray(px.pal)&&Array.isArray(px.rows)&&px.rows.length===17;
+  const pick=(x,y,r)=>{
+    if(okpx){const c=px.pal[parseInt((px.rows[y]||'')[x],36)];if(hexOk(c))return c}
+    if(r==='t')return T;
+    const sl=r==='s';let two=false;
+    if(pat==='stripes')two=!sl&&Math.floor((x-3)/2)%2===1;
+    else if(pat==='hoops')two=Math.floor((y-1)/2)%2===1;
+    else if(pat==='halves')two=x>=8;
+    else if(pat==='sash')two=!sl&&Math.abs(x-y)<=1;
+    else if(pat==='sleeves')two=sl;
+    else if(pat==='band')two=!sl&&y>=7&&y<=9;
+    else if(pat==='centre')two=!sl&&x>=6&&x<=9;
+    return two?Q:P;
+  };
+  let out='<rect x="4" y="0" width="8" height="1" fill="#8a7550"/><g fill="#1d1a15"><rect x="7" y="-3" width="3" height="1"/><rect x="9" y="-2" width="1" height="1"/><rect x="8" y="-1" width="1" height="1"/></g>';
+  for(let y=0;y<=16;y++){
+    let run=null;
+    const flush=()=>{if(run&&run.c)out+=`<rect x="${run.x}" y="${y}" width="${run.w}" height="1" fill="${run.c}"/>`};
+    for(let x=-1;x<=16;x++){
+      const r=region(x,y);let c=null;
+      if(r){c=pick(x,y,r);if(!region(x+1,y)||!region(x,y+1))c=shade(c,.8)}
+      else if(region(x-1,y)||region(x+1,y)||region(x,y-1)||region(x,y+1))c='#1d1a15';
+      if(run&&run.c===c)run.w++;else{flush();run={x,c,w:1}}
+    }
+    flush();
+  }
+  const n=String(num||'').replace(/[^0-9]/g,'').slice(0,3);
+  if(n){const body=pat==='centre'||pat==='band'?Q:P;out+=`<text x="7.9" y="${pat==='band'?13.4:12.6}" text-anchor="middle" font-family="'Jersey 10',monospace" font-size="${n.length>2?4.2:5.6}" fill="${ink(body)}" stroke="${ink(body)==='#ffffff'?'#1d1a15':'#ffffff'}" stroke-width=".45" paint-order="stroke" stroke-linejoin="round">${n}</text>`}
+  return `<svg viewBox="-1 -3 18 20" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`;
+}
+const FKAok=u=>/^https:\/\/(www\.)?footballkitarchive\.com\/[^\s"'<>]*$/i.test(u||'');
+const kShirt=k=>shirtSVG(k.p,k.q,k.pat,k.num,k.t,k.px);
+const seasonYear=s=>{const m=String(s||'').match(/\d{4}/);return m?Number(m[0]):0};
+function visibleK(){
+  const t=N(kq);
+  let r=S.k.items.filter(k=>(!ktype||k.type===ktype)&&(!t||[k.club,k.season,k.type,k.player,k.num,k.note].some(v=>N(v).includes(t))));
+  const by={recent:(a,b)=>(b.created||0)-(a.created||0),season:(a,b)=>seasonYear(b.season)-seasonYear(a.season),oldseason:(a,b)=>(seasonYear(a.season)||9999)-(seasonYear(b.season)||9999),az:(a,b)=>a.club.localeCompare(b.club),fav:(a,b)=>(b.fav?1:0)-(a.fav?1:0)||(b.created||0)-(a.created||0)};
+  return r.sort(by[ksort]||by.recent);
+}
+function kitCard(k){
+  const sub=[k.season,k.type].filter(Boolean).map(esc).join(' · ');
+  const name=[(k.player||'').toUpperCase(),k.num].filter(Boolean).map(esc).join(' ');
+  const media=k.photo?`<img src="/api/photo/${esc(k.photo)}" alt="Photo of the ${esc(k.club)} shirt" loading="lazy"><span class="mini">${kShirt(k)}</span>`:kShirt(k);
+  return `<article class="kit"><div class="hang">${media}${k.type?`<span class="ktype">${esc(k.type)}</span>`:''}${k.fav?'<span class="kfav" title="Favourite"><svg viewBox="0 0 9 8" aria-label="Favourite"><use href="#star" class="on"/></svg></span>':''}</div><div class="kb"><h3>${esc(k.club)}</h3>${sub?`<p class="loc">${sub}</p>`:''}${name?`<p class="kname">${name}</p>`:''}${k.how?`<span class="tag">${esc(k.how)}</span>`:''}${k.note?`<p class="note">${esc(k.note)}</p>`:''}${k.src&&k.px?`<p class="klink"><a href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(String(k.src).replace(/ /g,'_')))}" target="_blank" rel="noopener">Kit drawing from Wikipedia</a></p>`:''}${FKAok(k.link)?`<p class="klink"><a href="${esc(k.link)}" target="_blank" rel="noopener">See it on Football Kit Archive</a></p>`:''}<div class="acts"><button type="button" data-kedit="${esc(k.id)}">Edit</button><button type="button" data-kdel="${esc(k.id)}">Remove</button></div></div></article>`;
+}
+function renderKits(){
+  const types=KTYPES.filter(t=>S.k.items.some(k=>k.type===t));
+  if(ktype&&!types.includes(ktype))ktype='';
+  $('kchips').hidden=types.length<2;
+  $('kchips').innerHTML=`<button type="button" data-kt="" aria-pressed="${!ktype}">All</button>`+types.map(t=>`<button type="button" data-kt="${esc(t)}" aria-pressed="${ktype===t}">${esc(t)} · ${S.k.items.filter(k=>k.type===t).length}</button>`).join('');
+  const r=visibleK();
+  $('klist').innerHTML=r.map(kitCard).join('');
+  $('ktools').hidden=!S.k.items.length;
+  const none=!S.k.items.length&&mode!=='loading',miss=S.k.items.length&&!r.length;
+  $('kempty').hidden=!(none||miss);
+  $('ke-h').textContent=miss?'No kits match':'No kits yet';
+  $('ke-p').textContent=miss?'Try another search or type.':'Hang up the first shirt: the team, the season, the name on the back.';
+  $('kadd2').hidden=!!miss;
+  const clubs=new Set([...PRESETS.map(p=>p[0]),...MORETEAMS,...S.k.items.map(k=>k.club),...S.g.items.map(g=>g.club),...S.m.items.flatMap(m=>[m.home,m.away])].filter(Boolean));
+  $('kclubs').innerHTML=[...clubs].sort((a,b)=>a.localeCompare(b)).map(c=>`<option value="${esc(c)}"></option>`).join('');
+}
+$('k-eshirt').innerHTML=shirtSVG('#f4a63c','#1d1a15','stripes','10');
+$('k-type').insertAdjacentHTML('beforeend',KTYPES.map(t=>`<option>${t}</option>`).join(''));
+$('k-pat').innerHTML=Object.entries(PATS).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+
+/* ---------- storage ---------- */
+let editable=false,hasPass=false,pass=lsGet('gh.pass')||'';
+async function api(path,opts={}){
+  const r=await fetch(path,{cache:'no-store',...opts,headers:{...(opts.headers||{}),'x-passcode':pass}});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(d.error||'Something went wrong.'),{status:r.status});
+  return d;
+}
+function setData(d){S.g.items=d.g||[];S.m.items=d.m||[];S.k.items=d.k||[]}
+async function refresh(){
+  try{const d=await api('/api/data');setData(d);hasPass=!!d.hasPass;mode='synced';lsSet('gh.cache',JSON.stringify({g:d.g,m:d.m,k:d.k}))}
+  catch(e){if(mode==='loading'||mode==='offline'){try{const c=JSON.parse(lsGet('gh.cache')||'null');if(c)setData(c)}catch(x){}mode='offline'}}
+  render();
+}
+async function write(body){
+  try{await api('/api/data',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});lsSet('gh.cache',JSON.stringify({g:S.g.items,m:S.m.items,k:S.k.items}))}
+  catch(e){toast(e.status===401?'Passcode needed. Press Edit to unlock.':"Couldn't save. Check the connection and try again.");if(e.status===401){editable=false;pass='';lsSet('gh.pass','')}refresh()}
+}
+async function put(k,rec){
+  const L=S[k].items,i=L.findIndex(x=>x.id===rec.id);
+  if(i>-1)L[i]=rec;else L.push(rec);
+  render();
+  await write({op:'put',kind:k,rec});
+}
+async function drop(k,id){
+  S[k].items=S[k].items.filter(x=>x.id!==id);
+  render();
+  await write({op:'del',kind:k,id});
+}
+async function boot(){
+  await refresh();
+  if(pass&&hasPass){try{await api('/api/auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pass})});editable=true}catch(e){if(e.status===401){pass='';lsSet('gh.pass','')}}render()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mode!=='loading')refresh()});
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- ground form ---------- */
+const F=['name','club','city','country','date','note'];
+function formCont(){const v=look($('f-country').value);if(v)return v.cont;if(fpin&&GEO){for(const m of GEO.maps){const i=pixAt(m,fpin.lon,fpin.lat);if(i&&GEO.countries[i-1].c===m.k)return m.k}}return tab}
+function drawMini(){
+  if(!GEO){$('pinbox').hidden=true;return}
+  $('pinbox').hidden=false;
+  const m=mapOf(formCont());
+  paint($('mm'),m,false,visitedIdx());
+  const p=$('mpin');
+  if(fpin){const[x,y]=fwd(m,fpin.lon,fpin.lat);p.hidden=x<0||y<0||x>m.w||y>m.h;p.style.left=x/m.w*100+'%';p.style.top=y/m.h*100+'%'}else p.hidden=true;
+  $('mmhint').textContent=!fpin?'Tap the map to place the pin.':fpin.src==='country'?'Pin is in the middle of the country. Tap where the stadium is.':fpin.src==='known'?'Pinned from the stadium list. Tap to adjust.':'Pin placed. Tap again to move it.';
+  $('mclear').hidden=!fpin;
+}
+function openGround(rec,after){
+  if(!editable){openPass();return}
+  editing=rec||null;afterGround=after||null;
+  $('dlg-h').textContent=rec?'Edit ground':'New ground';
+  $('save').textContent=rec?'Save changes':'Save ticket';
+  for(const f of F)$('f-'+f).value=rec?.[f]||'';
+  for(let i=1;i<=5;i++)$('r'+i).checked=rec?.rating===i;
+  fpin=rec&&hasPin(rec)?{lat:rec.lat,lon:rec.lon,src:'manual'}:null;
+  $('dlg').showModal();drawMini();
+  if(!rec)$('f-name').focus();
+}
+$('f-name').addEventListener('input',e=>{
+  const k=KN.get(N(e.target.value));if(!k)return;
+  if(!$('f-club').value)$('f-club').value=k[1];
+  if(!$('f-city').value)$('f-city').value=k[2];
+  if(!$('f-country').value)$('f-country').value=k[3];
+  fpin={lat:k[4],lon:k[5],src:'known'};drawMini();
+});
+$('f-country').addEventListener('input',e=>{
+  const v=look(e.target.value);
+  if(v&&(!fpin||fpin.src==='country'))fpin={lat:v.p[0],lon:v.p[1],src:'country'};
+  drawMini();
+});
+$('mm').addEventListener('click',e=>{
+  const m=mapOf(formCont()),r=e.currentTarget.getBoundingClientRect();
+  const[lon,lat]=inv(m,(e.clientX-r.left)/r.width*m.w,(e.clientY-r.top)/r.height*m.h);
+  fpin={lat:Math.round(lat*1e4)/1e4,lon:Math.round(lon*1e4)/1e4,src:'manual'};drawMini();
+});
+$('mclear').addEventListener('click',()=>{fpin=null;drawMini()});
+$('add').addEventListener('click',()=>openGround());
+$('add2').addEventListener('click',()=>openGround());
+$('cancel').addEventListener('click',()=>{$('dlg').close();if(afterGround){afterGround(null);afterGround=null}});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('f-name').value.trim();if(!name){$('f-name').focus();return}
+  const before=unlocked();
+  const rec={...(editing||{}),id:editing?.id||newId('g')};
+  for(const f of F)rec[f]=$('f-'+f).value.trim();
+  rec.name=name;
+  const r=document.querySelector('input[name=rate]:checked');rec.rating=r?Number(r.value):0;
+  if(fpin){rec.lat=fpin.lat;rec.lon=fpin.lon}else{delete rec.lat;delete rec.lon}
+  if(!editing)rec.created=Date.now();
+  rec.updated=Date.now();
+  const wasEdit=!!editing,cb=afterGround;afterGround=null;
+  $('dlg').close();$('form').reset();
+  put('g',rec);
+  const fresh=[...unlocked()].filter(k=>!before.has(k));
+  if(fresh.length){tab=fresh[0];sel=rec.id;toast(`${CONT[fresh[0]]} unlocked!`)}
+  else{const c=contOf(rec);if(c&&!cb){tab=c;if(hasPin(rec))sel=rec.id}toast(wasEdit?'Ticket updated':'Ticket added')}
+  render();
+  if(cb)cb(rec);
+});
+
+/* ---------- match form ---------- */
+const MF=['date','score','home','away','with','moment'];
+function fillGroundSelect(selId){
+  const gs=[...S.g.items].sort((a,b)=>a.name.localeCompare(b.name));
+  $('m-ground').innerHTML=`<option value="">${gs.length?'Choose a ground':'Add a ground first'}</option>`+gs.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}${g.city?' · '+esc(g.city):''}</option>`).join('');
+  $('m-ground').value=selId||'';
+}
+function openMatch(rec,groundId){
+  if(!editable){openPass();return}
+  mediting=rec||null;
+  $('mdlg-h').textContent=rec?'Edit match':'New match';
+  $('msave').textContent=rec?'Save changes':'Save match';
+  for(const f of MF)$('m-'+f).value=rec?.[f]||'';
+  fillGroundSelect(rec?.groundId||groundId);
+  if(!rec&&groundId){const g=S.g.items.find(x=>x.id===groundId);if(g?.club)$('m-home').value=g.club}
+  $('mdlg').showModal();
+}
+$('m-ground').addEventListener('change',e=>{const g=S.g.items.find(x=>x.id===e.target.value);if(g?.club&&!$('m-home').value)$('m-home').value=g.club});
+$('madd').addEventListener('click',()=>openMatch());
+$('madd2').addEventListener('click',()=>openMatch());
+$('mcancel').addEventListener('click',()=>$('mdlg').close());
+$('m-newg').addEventListener('click',()=>{
+  $('mdlg').close();
+  openGround(null,g=>{$('mdlg').showModal();fillGroundSelect(g?.id||$('m-ground').value);if(g?.club&&!$('m-home').value)$('m-home').value=g.club});
+});
+$('mform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const gid=$('m-ground').value;if(!gid){$('m-ground').focus();return}
+  const rec={...(mediting||{}),id:mediting?.id||newId('m')};
+  for(const f of MF)rec[f]=$('m-'+f).value.trim();
+  rec.groundId=gid;rec.groundName=S.g.items.find(g=>g.id===gid)?.name||'';
+  if(!mediting)rec.created=Date.now();
+  rec.updated=Date.now();
+  const wasEdit=!!mediting;
+  $('mdlg').close();$('mform').reset();
+  put('m',rec);
+  toast(wasEdit?'Match updated':'Match logged');
+});
+
+/* ---------- kit form ---------- */
+const KF=['club','season','type','player','num','how','note','link'];
+let kediting=null,kphoto=null,ktouched=false,KDB=[];
+fetch('kits.json').then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d))KDB=d;renderKits()}).catch(()=>{});
+let fpx=null,fsrc=null,wikiTok=0;
+const kprev=()=>{$('k-prev').innerHTML=shirtSVG($('k-p').value,$('k-q').value,$('k-pat').value,$('k-num').value,$('k-t').value,ktouched?null:fpx)};
+function setAuto(msg){$('k-auto').textContent=msg}
+function setDesign(p,q,t,pat){if(hexOk(p))$('k-p').value=p.toLowerCase();if(hexOk(q))$('k-q').value=q.toLowerCase();$('k-t').value=hexOk(t)?t.toLowerCase():$('k-q').value;if(PATS[pat])$('k-pat').value=pat;kprev()}
+const normSeason=s=>{const m=String(s||'').match(/(\d{4})(?:\s*[\/\-]\s*(\d{2,4}))?/);if(!m)return N(s);return m[2]?m[1]+'/'+m[2].slice(-2):m[1]};
+function findKit(club,season,type){
+  const c=N(club),se=normSeason(season),ty=N(type||'Home');
+  const same=KDB.filter(k=>N(k.team)===c);
+  return {exact:same.find(k=>normSeason(k.season)===se&&N(k.type||'Home')===ty),team:same.length};
+}
+/* ---------- live kit lookup on Wikipedia ---------- */
+const WAPI='https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
+async function wjson(q){const r=await fetch(WAPI+q);if(!r.ok)throw new Error('wiki');return r.json()}
+function seasonForms(s){
+  s=String(s||'').trim();let m;
+  if(m=s.match(/^(\d{4})\s*[\/\-–]\s*(\d{2}|\d{4})$/))return[m[1]+'–'+m[2].slice(-2)];
+  if(m=s.match(/^(\d{2})\s*[\/\-–]\s*(\d{2})$/)){const y=+m[1];return[((y>50?1900:2000)+y)+'–'+m[2]]}
+  if(m=s.match(/^(\d{4})$/))return[m[1],m[1]+'–'+String((+m[1]+1)%100).padStart(2,'0')];
+  return[];
+}
+const STOP=new Set(['fc','cf','afc','f','c','sc','ac','club','de','the','football','calcio','sv','cd','ud','rcd','ssc','as','season','of','and','1','04','05','09','ks','kks','gks','mks','fk','sk']);
+const words=s=>N(s).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>1&&!STOP.has(w));
+async function findArticle(club,season){
+  const cw=words(club);
+  for(const sf of seasonForms(season)){
+    const d=await wjson('action=query&list=search&srlimit=12&srnamespace=0&srsearch='+encodeURIComponent(`intitle:"${sf}" intitle:season ${club}`));
+    const score=t=>{const tw=words(t.slice(sf.length));return cw.filter(w=>tw.includes(w)).length};
+    const hits=(d.query?.search||[]).map(h=>h.title).filter(t=>t.startsWith(sf+' ')&&/ season$/.test(t)&&(!/women|femen|femmin|ladies|reserves|\bII\b|\bB season|under-\d|u\d\d/i.test(t)||/women|femen|femmin|ladies/i.test(club)));
+    hits.sort((a,b)=>score(b)-score(a));
+    if(hits[0]&&score(hits[0])>0)return hits[0];
+  }
+  return null;
+}
+const KEYS='pattern_la|pattern_b|pattern_ra|leftarm|body|rightarm';
+function kitSets(wt){
+  const sets={},tpl=[];let m;
+  const re=new RegExp(`\\|\\s*(${KEYS})(\\d)\\s*=\\s*([^\\n|}]*)`,'g');
+  while(m=re.exec(wt))(sets[m[2]]=sets[m[2]]||{})[m[1]]=m[3].trim();
+  const tr=/\{\{\s*football kit\b([\s\S]*?)\}\}/gi;
+  while(m=tr.exec(wt)){const o={},pr=new RegExp(`\\|\\s*(${KEYS}|title)\\s*=\\s*([^\\n|}]*)`,'g');let p;while(p=pr.exec(m[1]))o[p[1]]=p[2].trim();if(o.body)tpl.push(o)}
+  return{sets,tpl};
+}
+function pickSet({sets,tpl},type){
+  const i={Home:'1',Away:'2',Third:'3'}[type]||'1';
+  if(sets[i]?.body)return sets[i];
+  const t=tpl.find(o=>N(o.title||'').replace(/[^a-z ]/g,'').trim().startsWith(N(type)));
+  return t||tpl[+i-1]||null;
+}
+const cctx=document.createElement('canvas').getContext('2d');
+function colorOf(v){
+  v=String(v||'').replace(/<!--[\s\S]*?-->/g,'').trim();if(!v)return null;
+  if(/^[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v))v='#'+v;
+  cctx.fillStyle='#010203';cctx.fillStyle=v;const c=cctx.fillStyle;
+  return c==='#010203'&&v.toLowerCase()!=='#010203'?null:c;
+}
+const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function fileUrls(names){
+  const out={};if(!names.length)return out;
+  const d=await wjson('action=query&prop=imageinfo&iiprop=url&titles='+encodeURIComponent(names.map(n=>'File:'+n).join('|')));
+  const map={};for(const n of d.query?.normalized||[])map[n.to]=n.from;
+  for(const p of d.query?.pages||[]){const u=p.imageinfo?.[0]?.url;if(u&&/^https:\/\/upload\.wikimedia\.org\//.test(u)){out[p.title.replace(/^File:/,'')]=u;if(map[p.title])out[map[p.title].replace(/^File:/,'')]=u}}
+  return out;
+}
+async function layer(color,urls,w,h){
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.fillStyle=color;x.fillRect(0,0,w,h);
+  for(const u of urls){if(!u)continue;try{const im=await loadImg(u);x.drawImage(im,0,0,w,h);break}catch(e){}}
+  return x.getImageData(0,0,w,h);
+}
+const toHex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+function modeIn(img,x0,y0,x1,y1){
+  const cnt=new Map();
+  for(let y=Math.max(0,Math.floor(y0));y<Math.min(img.height,Math.ceil(y1));y++)for(let x=Math.max(0,Math.floor(x0));x<Math.min(img.width,Math.ceil(x1));x++){
+    const i=(y*img.width+x)*4,k=((img.data[i]>>4)<<8)|((img.data[i+1]>>4)<<4)|(img.data[i+2]>>4),e=cnt.get(k);
+    if(e)e.n++;else cnt.set(k,{n:1,r:img.data[i],g:img.data[i+1],b:img.data[i+2]});
+  }
+  let best=null;for(const e of cnt.values())if(!best||e.n>best.n)best=e;
+  return best?toHex(best.r,best.g,best.b):null;
+}
+async function buildPx(set){
+  const body=colorOf(set.body)||'#ffffff',la=colorOf(set.leftarm)||body,ra=colorOf(set.rightarm)||la;
+  const f=(kind,p)=>p?[`Kit ${kind}${p}.png`,`Kit ${kind}${p}.svg`]:[];
+  const pb=(set.pattern_b||'').trim(),pl=(set.pattern_la||'').trim(),pr=(set.pattern_ra||'').trim();
+  const names=[...f('body',pb),...f('left arm',pl),...f('right arm',pr)];
+  let urls={};try{urls=await fileUrls(names)}catch(e){}
+  const U=(kind,p)=>f(kind,p).map(n=>urls[n]);
+  const [B,L,R]=await Promise.all([layer(body,U('body',pb),38,59),layer(la,U('left arm',pl),31,59),layer(ra,U('right arm',pr),31,59)]);
+  const grid=[];
+  for(let y=0;y<17;y++){const row=[];for(let x=0;x<16;x++){
+    const r=region(x,y);let c=null;
+    if(r==='b'||(r==='t'&&x>=3&&x<=12)){c=modeIn(B,(x-3)/10*38,(y-1)/15*59,(x-2)/10*38,y/15*59)}
+    else if(r==='s'||r==='t'){
+      const left=x<3,img=left?L:R,col=left?x:15-x;
+      const u0=left?31*(0.25+col*0.25):31*(0.75-col*0.25),u1=u0+31*0.25;
+      c=modeIn(img,Math.min(u0,u1),(y-2)/5*59*0.45,Math.max(u0,u1),(y-1)/5*59*0.45);
+    }
+    row.push(c);
+  }grid.push(row)}
+  // collar and cuffs: if they match their neighbours, give them the kit's accent colour
+  const cnt={};for(const row of grid)for(const c of row)if(c)cnt[c]=(cnt[c]||0)+1;
+  const ranked=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  const main=ranked[0]||body,accent=ranked.find(c=>c!==main)||shade(main,.75);
+  for(const[x,y]of[[7,2],[8,2]])if(grid[y][x]===grid[3][x])grid[y][x]=accent;
+  for(const x of[0,1,2,13,14,15])if(grid[6][x]&&grid[6][x]===grid[5][x])grid[6][x]=accent===grid[5][x]?main:accent;
+  const pal=[];const rows=grid.map(row=>row.map(c=>{if(!c)return'.';let i=pal.indexOf(c);if(i<0){if(pal.length>=36)return'0';pal.push(c);i=pal.length-1}return i.toString(36)}).join(''));
+  return{pal,rows,main,accent};
+}
+async function wikiDesign(club,season,type,base){
+  const tok=++wikiTok;
+  setAuto('Looking this kit up on Wikipedia…');
+  const fail=why=>{if(tok===wikiTok)setAuto(`${why} ${base}`.trim())};
+  try{
+    const title=await findArticle(club,season);if(tok!==wikiTok)return;
+    if(!title)return fail("Wikipedia doesn't have a page for that season.");
+    const d=await wjson('action=parse&prop=wikitext&redirects=1&page='+encodeURIComponent(title));if(tok!==wikiTok)return;
+    const set=pickSet(kitSets(d.parse?.wikitext||''),type);
+    if(!set||!colorOf(set.body))return fail(`Wikipedia's page for the ${title} has no ${type.toLowerCase()} kit.`);
+    const px=await buildPx(set);if(tok!==wikiTok||ktouched)return;
+    fpx={pal:px.pal,rows:px.rows};fsrc=title;
+    $('k-p').value=px.main;$('k-q').value=px.accent;$('k-t').value=px.accent;$('k-pat').value='plain';
+    kprev();
+    setAuto(`Drawn from Wikipedia's ${type.toLowerCase()} kit for the ${title}. If anything's off, adjust below.`);
+    const a=$('k-src');a.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'));a.hidden=false;
+    $('k-adj').open=false;
+  }catch(e){fail("Couldn't reach Wikipedia just now.")}
+}
+
+function autoDesign(force){
+  if(ktouched&&!force)return;
+  fpx=null;fsrc=null;wikiTok++;$('k-src').hidden=true;
+  const club=$('k-club').value.trim(),season=$('k-season').value.trim(),type=$('k-type').value;
+  if(!club){setAuto('Pick a team, then add the season and type to draw that exact kit.');kprev();return}
+  const wiki=season&&(!type||['Home','Away','Third'].includes(type));
+  const f=season?findKit(club,season,type):{};
+  if(f.exact){setDesign(f.exact.main,f.exact.second,f.exact.trim,f.exact.pattern);ktouched=false;setAuto(`From the kit list: ${club} ${f.exact.season} ${(f.exact.type||'home').toLowerCase()}.`);$('k-adj').open=false;return}
+  const p=PR.get(N(club)),own=/s$/i.test(club)?club+"'":club+"'s";
+  let base;
+  if(p&&(!type||type==='Home')){setDesign(p[1],p[2],p[2],p[3]);ktouched=false;base=`Showing ${own} usual home colours instead.`}
+  else{base=p?`Only ${own} home colours are built in, so set this kit's colours below.`:`Set the colours below.`;$('k-adj').open=!wiki}
+  kprev();
+  if(wiki)wikiDesign(club,season,type||'Home',base);
+  else setAuto(season?`${base} Wikipedia only has home, away and third kits.`:`${p?`${own} usual home colours.`:base} Add the season to draw the exact kit.`);
+}
+function renderPhoto(){
+  const src=kphoto?(kphoto.url||'/api/photo/'+kphoto.id):'';
+  $('k-photobox').hidden=false;
+  $('k-photo').innerHTML=kphoto?`<img alt="Kit photo" src="${esc(src)}"><button type="button" id="k-rmphoto">Remove photo</button>`:`<input type="file" id="k-file" accept="image/jpeg,image/png,image/webp" aria-label="Add a photo"><p>Optional. The pixel shirt stays as a small badge on the photo.</p>`;
+}
+async function shrink(file){
+  const bmp=await createImageBitmap(file);
+  const sc=Math.min(1,1200/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.85));
+}
+function openKit(rec){
+  if(!editable){openPass();return}
+  kediting=rec||null;ktouched=!!rec;
+  $('kdlg-h').textContent=rec?'Edit kit':'New kit';
+  $('ksave').textContent=rec?'Save changes':'Hang it up';
+  for(const f of KF)$('k-'+f).value=rec?.[f]||'';
+  $('k-p').value=hexOk(rec?.p)?rec.p:'#ffffff';$('k-q').value=hexOk(rec?.q)?rec.q:'#1d1a15';$('k-pat').value=rec?.pat||'plain';
+  $('k-t').value=hexOk(rec?.t)?rec.t:$('k-q').value;
+  $('k-fav').checked=!!rec?.fav;
+  kphoto=rec?.photo?{id:rec.photo}:null;
+  fpx=rec?.px||null;fsrc=rec?.src||null;wikiTok++;
+  if(fsrc){$('k-src').href='https://en.wikipedia.org/wiki/'+encodeURIComponent(fsrc.replace(/ /g,'_'));$('k-src').hidden=false}else $('k-src').hidden=true;
+  if(rec?.px)ktouched=false;
+  $('k-adj').open=false;
+  renderPhoto();kprev();
+  setAuto(rec?'Change the team, season or type to redraw it, or adjust below.':'Pick a team from the list and the shirt fills in its colours.');
+  $('kdlg').showModal();
+  if(!rec)$('k-club').focus();
+}
+$('k-club').addEventListener('input',e=>{if(PR.has(N(e.target.value))||KDB.some(k=>N(k.team)===N(e.target.value))){if(!$('k-type').value)$('k-type').value='Home';ktouched=false;autoDesign()}});
+for(const id of['k-club','k-season','k-type'])$(id).addEventListener('change',()=>{ktouched=false;autoDesign()});
+for(const id of['k-p','k-q','k-t','k-pat'])$(id).addEventListener('input',()=>{ktouched=true;kprev()});
+$('k-num').addEventListener('input',kprev);
+$('k-photo').addEventListener('change',async e=>{
+  if(e.target.id!=='k-file'||!e.target.files[0])return;
+  try{const blob=await shrink(e.target.files[0]);kphoto={blob,url:URL.createObjectURL(blob)};renderPhoto()}
+  catch(err){toast("Couldn't read that photo. Try a JPG or PNG.");e.target.value=''}
+});
+$('k-photo').addEventListener('click',e=>{if(e.target.id==='k-rmphoto'){kphoto=null;renderPhoto()}});
+const FKA=/^https:\/\/(www\.)?footballkitarchive\.com\//i;
+function parseFKA(u){
+  if(!FKA.test(u||''))return null;
+  let p;try{p=new URL(u).pathname.split('/').filter(Boolean).pop()||''}catch(e){return null}
+  const m=p.match(/^(.+?)-(\d{4}(?:-\d{2,4})?)-(.+)-kit(?:-\d+)?$/i);
+  if(!m)return null;
+  const words=m[1].replace(/-/g,' ');
+  const pre=PRESETS.find(x=>N(x[0])===N(words)||N(x[0]).replace(/\b(fc|cf|afc)\b/g,'').trim()===N(words).replace(/\b(fc|cf|afc)\b/g,'').trim());
+  const team=pre?pre[0]:words.replace(/\b\w/g,c=>c.toUpperCase()).replace(/\b(Fc|Cf|Afc|Ac|As|Ssc|Psv|Rb|Sc|Sv)\b/g,c=>c.toUpperCase());
+  const season=m[2].replace(/-(\d{2,4})$/,(x,y)=>'/'+y.slice(-2));
+  const t=m[3].toLowerCase();
+  const type=t.startsWith('home')?'Home':t.startsWith('away')?'Away':t.startsWith('third')?'Third':/^(gk|goalkeeper)/.test(t)?'Goalkeeper':/training|pre-match/.test(t)?'Training':'Special';
+  return {team,season,type};
+}
+$('k-link').addEventListener('input',e=>{
+  const v=e.target.value.trim();if(!v)return;
+  const r=parseFKA(v);
+  if(!r){setAuto(FKA.test(v)?"That link isn't a kit page. Open the kit itself and copy its link.":'Paste a link from footballkitarchive.com.');return}
+  $('k-club').value=r.team;$('k-season').value=r.season;$('k-type').value=r.type;
+  ktouched=false;autoDesign();
+});
+$('kadd').addEventListener('click',()=>openKit());
+$('kadd2').addEventListener('click',()=>openKit());
+$('kcancel').addEventListener('click',()=>$('kdlg').close());
+$('kform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const club=$('k-club').value.trim();if(!club){$('k-club').focus();return}
+  const rec={...(kediting||{}),id:kediting?.id||newId('k')};
+  for(const f of KF)rec[f]=$('k-'+f).value.trim();
+  if(!FKA.test(rec.link||''))delete rec.link;
+  if(fpx&&!ktouched){rec.px=fpx;rec.src=fsrc}else{delete rec.px;delete rec.src}
+  rec.club=club;rec.p=$('k-p').value;rec.q=$('k-q').value;rec.t=$('k-t').value;rec.pat=$('k-pat').value;rec.fav=$('k-fav').checked;
+  let note='';
+  if(kphoto?.blob){
+    $('ksave').disabled=true;$('ksave').textContent='Uploading…';
+    try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'image/jpeg','x-passcode':pass},body:kphoto.blob});const d=await r.json();if(!r.ok)throw 0;rec.photo=d.id}
+    catch(err){note=" (the photo didn't upload)";if(!kediting?.photo)delete rec.photo}
+    $('ksave').disabled=false;
+  }else if(kphoto?.id)rec.photo=kphoto.id;
+  else delete rec.photo;
+  if(!kediting)rec.created=Date.now();
+  rec.updated=Date.now();
+  const wasEdit=!!kediting;
+  $('kdlg').close();$('kform').reset();kphoto=null;
+  put('k',rec);
+  toast((wasEdit?'Kit updated':'Kit hung up')+note);
+});
+
+/* ---------- passcode ---------- */
+function openPass(){
+  $('p-h').textContent=hasPass?'Enter the passcode':'Choose a passcode';
+  $('p-intro').textContent=hasPass?'Unlock to add or change grounds, matches and kits.':'This is the first time anyone has unlocked the logbook. Pick a passcode of at least 6 characters. Anyone with the link can look, but only people with the passcode can add or change things.';
+  $('p-go').textContent=hasPass?'Unlock':'Set passcode';
+  $('p-err').textContent='';$('p-pass').value='';
+  $('pdlg').showModal();$('p-pass').focus();
+}
+$('lockb').addEventListener('click',()=>{
+  if(editable){editable=false;pass='';lsSet('gh.pass','');render();toast('Locked');return}
+  openPass();
+});
+$('p-cancel').addEventListener('click',()=>$('pdlg').close());
+$('pform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const p=$('p-pass').value;
+  if(!hasPass&&p.length<6){$('p-err').textContent='Use at least 6 characters.';return}
+  $('p-go').disabled=true;
+  try{
+    const d=await api('/api/auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pass:p,setup:!hasPass})});
+    pass=p;hasPass=true;editable=true;
+    if($('p-keep').checked)lsSet('gh.pass',p);else lsSet('gh.pass','');
+    $('pdlg').close();render();toast(d.created?'Passcode set. You can edit now.':'Unlocked');
+  }catch(err){$('p-err').textContent=err.status===401?'That passcode is wrong.':err.message}
+  $('p-go').disabled=false;
+});
+const guard=f=>(...a)=>{if(!editable){openPass();return}f(...a)};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(!editable&&(d.del||d.mdel||d.kdel||d.edit||d.medit||d.kedit||d.log)){openPass();return}
+  if('tab' in d){tab=d.tab;sel=null;renderMap()}
+  else if('sel' in d){sel=d.sel||null;renderMap()}
+  else if(d.edit){const r=S.g.items.find(i=>i.id===d.edit);if(r)openGround(r)}
+  else if(d.log){openMatch(null,d.log)}
+  else if(d.del){const r=S.g.items.find(i=>i.id===d.del);if(!r)return;if(sel===r.id)sel=null;drop('g',r.id);toast(`${r.name} removed`,()=>put('g',r))}
+  else if(d.medit){const r=S.m.items.find(i=>i.id===d.medit);if(r)openMatch(r)}
+  else if(d.mdel){const r=S.m.items.find(i=>i.id===d.mdel);if(!r)return;drop('m',r.id);toast('Match removed',()=>put('m',r))}
+  else if('c' in d&&b.closest('#chips')){country=d.c;renderList()}
+  else if('kt' in d){ktype=d.kt;renderKits()}
+  else if(d.kedit){const r=S.k.items.find(i=>i.id===d.kedit);if(r)openKit(r)}
+  else if(d.kdel){const r=S.k.items.find(i=>i.id===d.kdel);if(!r)return;drop('k',r.id);toast(`${r.club} kit removed`,()=>put('k',r))}
+});
+$('v-map').addEventListener('click',()=>{gview='map';lsSet('gh.view','map');render()});
+$('v-list').addEventListener('click',()=>{gview='list';lsSet('gh.view','list');render()});
+$('q').addEventListener('input',e=>{q=e.target.value;renderList()});
+$('sort').addEventListener('change',e=>{sort=e.target.value;renderList()});
+$('mq').addEventListener('input',e=>{mq=e.target.value;renderMatches()});
+$('msort').addEventListener('change',e=>{msort=e.target.value;renderMatches()});
+$('kq').addEventListener('input',e=>{kq=e.target.value;renderKits()});
+$('ksort').addEventListener('change',e=>{ksort=e.target.value;renderKits()});
+const viewOf=h=>h==='#matches'?'matches':h==='#kits'?'kits':'grounds';
+function route(){view=viewOf(location.hash);render()}
+addEventListener('hashchange',route);
+const themeObs=new MutationObserver(()=>render());themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render());
+
+function toast(msg,undo){
+  clearTimeout(toastT);undoFn=undo||null;
+  $('t-msg').textContent=msg;$('t-undo').hidden=!undo;$('toast').hidden=false;
+  toastT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},undo?7000:2600);
+}
+$('t-undo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('toast').hidden=true});
+
+view=viewOf(location.hash);
+render();
+loadGeo();
+boot();
+}
+</script>
+
+</body>
+</html>
